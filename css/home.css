@@ -1,4 +1,3 @@
-/* ===== Page defaults ===== */
 html { scroll-behavior: smooth; }
 body { overflow-x: hidden; }
 img { max-width: 100%; height: auto; display: block; }
@@ -10,13 +9,11 @@ a { transition: color var(--transition); }
 }
 .skip-link:focus { top: 16px; color: #fff; }
 
-/* ===== Utilities ===== */
 .container { max-width: 1200px; }
 .section { padding: 100px 0; }
 .section-alt { background: var(--bg-alt); }
 .text-center { text-align: center; }
 
-/* ===== Typography ===== */
 h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height: 1.3; text-wrap: balance; }
 .section-label {
     display: inline-block;
@@ -40,7 +37,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     margin: 0 auto 50px;
 }
 
-/* ===== Navigation ===== */
 .navbar {
     position: fixed;
     top: 0;
@@ -130,7 +126,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     transition: all var(--transition);
 }
 
-/* ===== Hero ===== */
 .hero {
     min-height: 100vh;
     min-height: 100svh;
@@ -237,7 +232,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     margin: 0;
 }
 
-/* ===== Philosophy Cards ===== */
 .philosophy-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -277,7 +271,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     font-size: 0.95rem;
 }
 
-/* ===== Services / Therapies ===== */
 .services-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -327,7 +320,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     transform: translateX(4px);
 }
 
-/* Service and FAQ disclosure */
 .service-detail, .faq-answer {
     display: grid;
     grid-template-rows: 0fr;
@@ -368,7 +360,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     border-radius: 50%;
 }
 
-/* ===== Praxis Gallery ===== */
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -395,7 +386,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     transform: scale(1.05);
 }
 
-/* ===== Team ===== */
 .team-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -437,7 +427,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     flex-shrink: 0;
 }
 
-/* ===== Courses ===== */
 .courses-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -472,7 +461,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     font-weight: 500;
 }
 
-/* ===== Vouchers ===== */
 .voucher-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -505,7 +493,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
 .voucher-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
 .voucher-card p { font-size: 0.85rem; color: var(--text-light); }
 
-/* ===== FAQ ===== */
 .faq-list { max-width: 800px; margin: 0 auto; }
 .faq-item {
     background: #fff;
@@ -546,7 +533,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     font-size: 0.95rem;
 }
 
-/* ===== Contact ===== */
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -634,7 +620,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
 .footer-legal a { color: rgba(255,255,255,0.6); }
 .footer-legal a:hover { color: #fff; }
 
-/* ===== Footer ===== */
 .footer {
     background: var(--bg-dark);
     color: rgba(255,255,255,0.7);
@@ -676,7 +661,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     font-size: 0.85rem;
 }
 
-/* ===== Quote ===== */
 .quote-section {
     background: var(--primary);
     padding: 80px 0;
@@ -698,7 +682,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     font-style: normal;
 }
 
-/* ===== Animations ===== */
 .js .fade-in {
     opacity: 0;
     transform: translateY(30px);
@@ -709,7 +692,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     transform: translateY(0);
 }
 
-/* ===== Back to Top ===== */
 .back-to-top {
     position: fixed;
     bottom: 30px;
@@ -739,7 +721,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     transform: translateY(-3px);
 }
 
-/* ===== Mobile CTA Bar ===== */
 .mobile-cta-bar {
     display: none;
     position: fixed;
@@ -779,7 +760,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     .back-to-top { bottom: 80px; }
 }
 
-/* ===== Tablet (768-1024px) ===== */
 @media (max-width: 1024px) {
     .hero-grid { grid-template-columns: 1fr; gap: 40px; }
     .hero-image { display: none; }
@@ -803,12 +783,10 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     .nav-links .nav-cta { padding: 8px 18px; font-size: 0.8rem; white-space: nowrap; }
 }
 
-/* ===== Mobile (max 860px) ===== */
 @media (max-width: 860px) {
     .section { padding: 60px 0; }
     .container { padding: 0 20px; }
 
-    /* Mobile Nav */
     .nav-links { display: none; }
     .nav-links.open {
         display: flex;
@@ -844,7 +822,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     }
     .mobile-toggle { display: block; }
 
-    /* Mobile hamburger animation */
     .mobile-toggle.active span:nth-child(1) {
         transform: rotate(45deg) translate(5px, 6px);
     }
@@ -855,7 +832,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
         transform: rotate(-45deg) translate(5px, -6px);
     }
 
-    /* Hero mobile */
     .hero { min-height: auto; padding: 120px 0 60px; }
     .hero-content { padding: 0; }
     .hero-stats {
@@ -866,7 +842,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     .hero-stat { text-align: center; }
     .hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
 
-    /* Cards mobile */
     .philosophy-grid { grid-template-columns: 1fr; gap: 20px; }
     .philosophy-grid .philosophy-card:last-child { max-width: none; }
     .philosophy-card { padding: 30px 24px; }
@@ -878,42 +853,33 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     .voucher-card { padding: 22px 16px; }
     .voucher-card h3 { font-size: 0.95rem; }
 
-    /* Contact mobile */
     .contact-grid { grid-template-columns: 1fr; gap: 30px; }
     .map-container { min-height: 300px; }
     .map-link img { min-height: 300px; }
 
-    /* Team mobile */
     .team-layout { gap: 30px; }
     .team-skills { grid-template-columns: 1fr 1fr; gap: 6px; }
     .skill-tag { font-size: 0.8rem; padding: 6px 10px; }
 
-    /* Quote mobile */
     .quote-section { padding: 50px 0; }
 
-    /* FAQ mobile */
     .faq-question { padding: 16px 18px; font-size: 0.95rem; }
     .faq-answer-inner { padding: 0 18px 16px; }
 
-    /* Footer mobile */
     .footer { padding: 40px 0 24px; }
     .footer-grid { grid-template-columns: 1fr; gap: 30px; }
     .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
 
-    /* Gallery mobile */
     .gallery-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
     .gallery-item { aspect-ratio: 1/1; }
 
-    /* Buttons mobile */
     .btn { padding: 12px 24px; font-size: 0.9rem; width: 100%; justify-content: center; }
     .hero-actions { flex-direction: column; align-items: stretch; }
     .hero-actions .btn { width: 100%; }
 
-    /* CTA buttons under the vouchers */
     .cta-row .btn { width: auto; }
 }
 
-/* ===== Small phones (max 400px) ===== */
 @media (max-width: 400px) {
     .container { padding: 0 16px; }
     .section { padding: 50px 0; }
@@ -929,7 +895,6 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     .nav-brand img { height: 32px; }
 }
 
-/* ===== Touch device improvements ===== */
 @media (hover: none) and (pointer: coarse) {
     .philosophy-card:hover,
     .service-card:hover,
@@ -944,18 +909,15 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
     .btn:hover { transform: none; }
     .back-to-top:hover { transform: none; }
 
-    /* Larger tap targets for touch */
     .faq-question { min-height: 54px; }
     .nav-links.open a { min-height: 48px; display: flex; align-items: center; }
 }
 
-/* ===== Landscape phone ===== */
 @media (max-width: 768px) and (orientation: landscape) {
     .hero { min-height: auto; padding: 100px 0 40px; }
     .hero-stats { flex-direction: row; }
 }
 
-/* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
     .js .fade-in { opacity: 1; transform: none; transition: none; }
     html { scroll-behavior: auto; }
