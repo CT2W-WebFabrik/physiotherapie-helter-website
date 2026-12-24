@@ -53,7 +53,7 @@ import { address, mail, phone, practice, routeUrl } from '../content/practice.ts
                         <picture>
                             <source srcset="images/karte.avif" type="image/avif">
                             <source srcset="images/karte.webp" type="image/webp">
-                            <img src="images/karte.jpg" alt="Karte: Die Praxis liegt am Knopfweg 1/1 bei den Neckar-Odenwald-Kliniken in Mosbach" width="960" height="720" loading="lazy" decoding="async">
+                            <img src="images/karte.jpg" alt={`Karte: Die Praxis liegt am ${address.street} bei den Neckar-Odenwald-Kliniken in Mosbach`} width="960" height="720" loading="lazy" decoding="async">
                         </picture>
                         <span class="map-cta">Route planen</span>
                     </a>
