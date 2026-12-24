@@ -1,0 +1,22 @@
+---
+import { practice } from '../content/practice.ts';
+import { pagesUrl } from '../content/site.ts';
+
+const image = `${pagesUrl}images/og-image.jpg`;
+---
+<meta property="og:title" content={practice.title}>
+<meta property="og:description" content={`Ihr hochqualifiziertes Team für ${practice.services}. Jetzt Termin vereinbaren!`}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={pagesUrl}>
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content={practice.name}>
+<meta property="og:image" content={image}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content={practice.imageAlt}>
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={practice.title}>
+<meta name="twitter:description" content={`${practice.services} in Mosbach.`}>
+<meta name="twitter:image" content={image}>

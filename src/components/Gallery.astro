@@ -1,0 +1,17 @@
+---
+import { photos, photoSizes } from '../content/gallery.ts';
+import { sourceSet } from '../lib/images.ts';
+---
+    <!-- Praxis Gallery -->
+    <section class="section section-alt" id="praxis">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-label fade-in">Unsere Praxis</span>
+                <h2 class="section-title fade-in">Wohlfühlen in freundlicher Atmosphäre</h2>
+                <p class="section-subtitle fade-in">Lichtdurchflutete, abgeschlossene Behandlungsräume für Ihre Privatsphäre und Ihr Wohlbefinden.</p>
+            </div>
+            <div class="gallery-grid">
+                {photos.map(({ file, alt, width, height, widths }) => <><div class="gallery-item fade-in"><picture>{['avif', 'webp'].map((format) => <source srcset={sourceSet(file, widths, format)} sizes={widths.length ? photoSizes : undefined} type={`image/${format}`} />)}<img src={`images/${file}.jpg`} alt={alt} width={width} height={height} loading="lazy" decoding="async" /></picture></div>{'\n'}</>)}
+            </div>
+        </div>
+    </section>

@@ -1,0 +1,22 @@
+---
+import { courses } from '../content/courses.ts';
+---
+    <!-- Courses -->
+    <section class="section section-alt" id="kurse">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-label fade-in">Präventionskurse</span>
+                <h2 class="section-title fade-in">Kurse für Ihr Wohlbefinden</h2>
+                <p class="section-subtitle fade-in">Bewegung ist die beste Medizin - entdecken Sie unsere Kursangebote.</p>
+            </div>
+            <div class="courses-grid">
+                {courses.map(({ name, text, features }) => <><div class="course-card fade-in">
+                    <h3>{name}</h3>
+                    <p>{text}</p>
+                    <ul class="course-features">
+                        {features.map((feature) => <><li>{feature}</li>{'\n'}</>)}
+                    </ul>
+                </div>{'\n'}</>)}
+            </div>
+        </div>
+    </section>

@@ -3,5 +3,5 @@ _generate_favicon.py
 *.md
 !README.md
 node_modules/
-dist/
+.render-*/
 .astro/

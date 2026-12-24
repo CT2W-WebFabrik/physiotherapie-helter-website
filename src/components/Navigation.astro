@@ -1,0 +1,19 @@
+---
+import { practice } from '../content/practice.ts';
+import { sections } from '../content/navigation.ts';
+---
+    <nav class="navbar" id="navbar" aria-label="Hauptnavigation">
+        <div class="container">
+            <a href="#hero" class="nav-brand" aria-label="Physiotherapie Helter - Startseite">
+                <img src="images/logo.png" alt="Physiotherapie Helter Logo" width="40" height="47" loading="eager">
+                <span>{practice.name}</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                {sections.map(({ href, label }) => <><li><a href={href}>{label}</a></li>{'\n'}</>)}
+                <li><a href="#kontakt" class="nav-cta">Termin vereinbaren</a></li>
+            </ul>
+            <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>

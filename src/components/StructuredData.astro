@@ -1,0 +1,23 @@
+---
+import { address, mail, phone, practice } from '../content/practice.ts';
+import { questions } from '../content/faq.ts';
+import { canonicalUrl, geo, openingHours } from '../content/site.ts';
+import { offerOrder, therapies } from '../content/therapies.ts';
+import { faqPage, localBusiness } from '../lib/structured-data.ts';
+
+const business = localBusiness({
+    name: practice.name,
+    image: `${canonicalUrl}images/logo.png`,
+    url: canonicalUrl.replace(/\/$/, ''),
+    telephone: phone.international,
+    email: mail.address,
+    street: address.street,
+    locality: address.locality,
+    postalCode: address.postalCode,
+    ...geo,
+    ...openingHours,
+    offers: offerOrder.map((id) => therapies.find((therapy) => therapy.id === id)!.offerName),
+});
+---
+<script is:inline type="application/ld+json" set:html={JSON.stringify(business, null, 4)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(faqPage(questions), null, 4)} />
