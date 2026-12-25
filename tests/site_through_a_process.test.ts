@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { HtmlValidate } from 'html-validate';
+import { basePath, canonicalUrl, pagesUrl } from '../src/content/site.ts';
+import { renderPages, root } from '../tools/render.ts';
+import { findBrokenLinks } from '../tools/rules/links.ts';
+
+const pages = ['404.html', 'datenschutz.html', 'impressum.html', 'index.html'];
+const textFiles = [...pages, 'css/base.css', 'css/home.css', 'css/legal.css', 'fonts/fonts.css'];
+
+const read = (path: string) => readFile(join(root, path), 'utf8');
+
+test('committed pages are the build of the sources', async () => {
+  const built = await renderPages();
+  assert.deepEqual([...built.keys()], pages);
+  for (const [name, html] of built) assert.ok(await read(name) === html, `${name} differs, run npm run build`);
+});
+
+test('pages are valid HTML', async () => {
+  const validator = new HtmlValidate(JSON.parse(await read('.htmlvalidate.json')));
+  for (const name of pages) {
+    const report = await validator.validateString(await read(name), name);
+    assert.deepEqual(report.results.flatMap((result) => result.messages.map((m) => `${name}:${m.line} ${m.ruleId} ${m.message}`)), []);
+  }
+});
+
+test('local links, anchors and assets resolve', async () => {
+  const sources = new Map(await Promise.all(textFiles.filter((path) => /\.(html|css)$/.test(path)).map(async (path) => [path, await read(path)] as const)));
+  const files = new Set((await readdir(root, { recursive: true, withFileTypes: true }))
+    .filter((entry) => entry.isFile() && !entry.parentPath.includes('node_modules'))
+    .map((entry) => join(entry.parentPath, entry.name).slice(root.length).replace(/^\//, '')));
+  assert.deepEqual(findBrokenLinks(sources, files, { basePath, addresses: [canonicalUrl, pagesUrl] }), []);
+});
+
+test('sitemap and robots point at existing pages', async () => {
+  const listed = [...(await read('sitemap.xml') + await read('robots.txt')).matchAll(/(?:<loc>|Sitemap: )([^<\s]+)/g)].map(([, url]) => url);
+  assert.deepEqual(listed, [canonicalUrl, `${canonicalUrl}sitemap.xml`]);
+});
+
+test('sources and tools type-check', () => {
+  execFileSync(join(root, 'node_modules/.bin/astro'), ['check'], { cwd: root, stdio: 'pipe', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' } });
+});

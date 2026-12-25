@@ -1,0 +1,41 @@
+---
+import { therapies } from '../content/therapies.ts';
+import PainTherapy from './therapies/PainTherapy.astro';
+import Physiotherapy from './therapies/Physiotherapy.astro';
+import ManualTherapy from './therapies/ManualTherapy.astro';
+import LymphDrainage from './therapies/LymphDrainage.astro';
+import MigraineTherapy from './therapies/MigraineTherapy.astro';
+import HomeVisits from './therapies/HomeVisits.astro';
+const details: Record<string, typeof PainTherapy> = {
+    'schmerztherapie': PainTherapy,
+    'krankengymnastik': Physiotherapy,
+    'manuelle-therapie': ManualTherapy,
+    'lymphdrainage': LymphDrainage,
+    'migraene': MigraineTherapy,
+    'hausbesuche': HomeVisits,
+};
+---
+    <section class="section" id="therapien">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-label fade-in">Leistungen</span>
+                <h2 class="section-title fade-in">Unsere Therapien für Sie</h2>
+                <p class="section-subtitle fade-in">Ein umfangreiches Leistungsspektrum der modernen Physiotherapie, individuell auf Sie abgestimmt.</p>
+            </div>
+            <div class="services-grid">
+                {therapies.map(({ id, name, summary }) => {
+                    const Detail = details[id];
+                    return (<><div class="service-card fade-in">
+                    <h3>{name}</h3>
+                    <p>{summary}</p>
+                    <button type="button" class="service-more" aria-expanded="false" aria-controls={`svc-${id}`}>Mehr erfahren <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                    <div class="service-detail" id={`svc-${id}`}>
+                        <div class="service-detail-content">
+                            <Detail />
+                        </div>
+                    </div>
+                </div>{'\n'}</>);
+                })}
+            </div>
+        </div>
+    </section>

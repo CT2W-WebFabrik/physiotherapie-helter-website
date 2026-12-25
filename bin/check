@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+while (($#)); do
+  case $1 in
+    --all | --priority) shift ;;
+    --repeat) shift 2 ;;
+    *) echo "usage: bin/check [--all] [--priority] [--repeat <base>]" >&2; exit 2 ;;
+  esac
+done
+
+if ! command -v node >/dev/null || ! command -v npm >/dev/null; then
+  echo "check: missing tool of the environment (node, npm)" >&2
+  exit 78
+fi
+if [[ ! -f node_modules/.package-lock.json || package-lock.json -nt node_modules/.package-lock.json ]]; then
+  npm ci --prefer-offline --no-audit --no-fund
+fi
+
+export ASTRO_TELEMETRY_DISABLED=1
+reporters=(--test-reporter=spec --test-reporter-destination=stdout)
+if [[ -n ${ORQISTA_JUNIT:-} ]]; then
+  reporters+=(--test-reporter=junit --test-reporter-destination="$ORQISTA_JUNIT")
+fi
+
+echo "check: full suite <- every run covers all checks"
+started=$SECONDS
+status=0
+node --test "${reporters[@]}" 'tests/**/*.test.ts' || status=$?
+echo "== site: exit $status, $((SECONDS - started))s"
+exit "$status"

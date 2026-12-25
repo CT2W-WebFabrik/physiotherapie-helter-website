@@ -1,0 +1,65 @@
+---
+import BackToTop from '../components/BackToTop.astro';
+import Contact from '../components/Contact.astro';
+import Courses from '../components/Courses.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import Gallery from '../components/Gallery.astro';
+import HeadAssets from '../components/HeadAssets.astro';
+import Hero from '../components/Hero.astro';
+import Icons from '../components/Icons.astro';
+import Navigation from '../components/Navigation.astro';
+import Philosophy from '../components/Philosophy.astro';
+import QuickActions from '../components/QuickActions.astro';
+import Quote from '../components/Quote.astro';
+import SocialTags from '../components/SocialTags.astro';
+import StructuredData from '../components/StructuredData.astro';
+import Team from '../components/Team.astro';
+import Therapies from '../components/Therapies.astro';
+import Vouchers from '../components/Vouchers.astro';
+import { phone, practice } from '../content/practice.ts';
+import { canonicalUrl } from '../content/site.ts';
+---
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{practice.title}</title>
+<meta name="description" content={`${practice.name} in Mosbach - Ihr hochqualifiziertes Team für ${practice.services}. Jetzt Termin vereinbaren: ${phone.hyphenated}`}>
+<meta name="author" content={practice.name}>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href={canonicalUrl}>
+<Icons />
+<SocialTags />
+<StructuredData />
+<link rel="preload" href="images/hero/hero.avif" as="image" type="image/avif" media="(min-width: 1025px)">
+<HeadAssets />
+<script is:inline>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Zum Inhalt springen</a>
+
+<Navigation />
+
+<main id="main">
+<Hero />
+<Philosophy />
+<Quote />
+<Therapies />
+<Gallery />
+<Team />
+<Courses />
+<Vouchers />
+<Faq />
+<Contact />
+</main>
+
+<Footer />
+<QuickActions />
+<BackToTop />
+
+<script is:inline src="js/home.js"></script>
+</body>
+</html>

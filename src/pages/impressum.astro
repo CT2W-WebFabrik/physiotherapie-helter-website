@@ -1,0 +1,32 @@
+---
+import LegalPage from '../layouts/LegalPage.astro';
+import { address, mail, phone, practice } from '../content/practice.ts';
+---
+<LegalPage title="Impressum" home="index.html" footerLinks={[['index.html', 'Startseite'], ['datenschutz.html', 'Datenschutz']]} path="impressum.html">
+    <main class="content">
+        <div class="container">
+            <h1>Impressum</h1>
+            <h2>Angaben gemäß § 5 DDG</h2>
+            <p>{practice.owner}<br>{practice.name}<br>{address.street}<br>{address.city}</p>
+
+            <h2>Kontakt</h2>
+            <p>Telefon: <a href={phone.href}>{phone.display}</a><br>E-Mail: <a href={mail.href}>{mail.address}</a></p>
+
+            <h2>Berufsrechtliche Angaben</h2>
+            <p>Berufsbezeichnung: Physiotherapeutin (verliehen in der Bundesrepublik Deutschland)<br>
+            Es gilt das Gesetz über die Berufe in der Physiotherapie (Masseur- und Physiotherapeutengesetz – MPhG), abrufbar unter <a href="https://www.gesetze-im-internet.de/mphg/" target="_blank" rel="noopener">gesetze-im-internet.de/mphg</a>.</p>
+
+            <h2>Verbraucherstreitbeilegung</h2>
+            <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+            <h2>Haftung für Inhalte</h2>
+            <p>Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Für eigene Inhalte auf diesen Seiten sind wir nach den allgemeinen Gesetzen verantwortlich. Die Informationen auf dieser Website ersetzen keine ärztliche Diagnose oder Behandlung.</p>
+
+            <h2>Haftung für Links</h2>
+            <p>Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.</p>
+
+            <h2>Urheberrecht</h2>
+            <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+        </div>
+    </main>
+</LegalPage>

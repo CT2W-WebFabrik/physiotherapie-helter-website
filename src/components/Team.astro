@@ -1,0 +1,24 @@
+---
+import { skills } from '../content/team.ts';
+---
+    <section class="section" id="team">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-label fade-in">Unser Team</span>
+                <h2 class="section-title fade-in">Erfahrung trifft Leidenschaft</h2>
+                <p class="section-subtitle fade-in">Unser Team schöpft aus einem großen Pool von Erfahrungen, Kursen und Lehrgängen.</p>
+            </div>
+            <div class="team-layout fade-in">
+                <div class="team-image">
+                    <picture><source srcset="images/das-team.avif" type="image/avif"><source srcset="images/das-team.webp" type="image/webp"><img src="images/das-team.jpg" alt="Das Team der Physiotherapie Helter in Mosbach" width="404" height="558" loading="lazy" decoding="async"></picture>
+                </div>
+                <div>
+                    <h3 class="team-heading">Qualifikationen &amp; Kompetenzen</h3>
+                    <p class="team-intro">Unser hochqualifiziertes Team bietet Ihnen eine breite Palette an Therapiemethoden:</p>
+                    <div class="team-skills">
+                        {skills.map((skill) => <><span class="skill-tag">{skill}</span>{'\n'}</>)}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
