@@ -14,5 +14,9 @@
     "astro": "7.5.3",
     "html-validate": "11.30.0",
     "typescript": "6.0.3"
+  },
+  "overrides": {
+    "css-select": "7.0.0",
+    "css-what": "8.1.0"
   }
 }
