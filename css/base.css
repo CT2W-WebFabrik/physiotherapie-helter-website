@@ -14,12 +14,13 @@
     --fill: rgb(10 60 70 / .05);
     --line: rgb(10 60 70 / .17);
     --rim: #fff;
+    --light: rgb(255 255 255 / .56);
     --shadow: rgb(10 60 70 / .18);
     --focus: #1c1418;
     --glass: rgb(255 255 255 / .52);
     --paper: rgb(255 255 255 / .91);
     --margin: clamp(16px, 4vw, 88px);
-    --width: 96rem;
+    --width: 112rem;
     --gap: clamp(16px, 1.5vw, 28px);
     --in: clamp(18px, 2vw, 32px);
     --r: 14px;
@@ -50,6 +51,7 @@
         --control: #86a7ad;
         --fill: rgb(214 240 244 / .08);
         --line: rgb(214 240 244 / .18);
+        --light: rgb(143 213 222 / .12);
         --rim: rgb(220 244 248 / .46);
         --shadow: rgb(1 5 6 / .52);
         --focus: #c4eef3;
@@ -74,9 +76,9 @@ body::before {
     z-index: -1;
     pointer-events: none;
     background:
-        radial-gradient(ellipse 96% 120% at 112% -12%, transparent 52%, var(--fill) 57%, transparent 58%, var(--haze) 66%, transparent 80%),
-        radial-gradient(ellipse 94% 130% at -12% -42%, var(--sky) 49%, transparent 62%, var(--fill) 69%, transparent 70%),
-        radial-gradient(ellipse 83% 100% at 100% 0, var(--warm), transparent 80%),
+        radial-gradient(ellipse 96% 120% at 112% -12%, transparent 52%, var(--light) 57%, transparent 58%, var(--haze) 66%, transparent 80%),
+        radial-gradient(ellipse 94% 130% at -12% -42%, var(--sky) 49%, transparent 62%, var(--light) 69%, transparent 70%),
+        radial-gradient(ellipse 83% 100% at 100% 0, var(--warm), transparent 43%),
         linear-gradient(152deg, var(--haze), var(--page) 52%, var(--sky));
 }
 .container { width: min(var(--width), 100% - 2 * var(--margin)); margin-inline: auto; }
@@ -153,7 +155,7 @@ a:hover { text-decoration-thickness: 2px; }
     .destinations a { flex-direction: column; gap: 3px; justify-content: center; }
     .navbar .brand span { max-width: 9em; }
 }
-@media (min-width: 820px) and (max-width: 1050px) {
+@media (min-width: 820px) and (max-width: 979px) {
     .navbar .wide { display: none; }
 }
 @media (max-width: 819px) {

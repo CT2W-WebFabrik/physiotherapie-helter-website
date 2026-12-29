@@ -1,15 +1,11 @@
 export const sections = [
     {
-        "href": "#about",
-        "label": "Philosophie"
-    },
-    {
         "href": "#therapien",
         "label": "Therapien"
     },
     {
-        "href": "#praxis",
-        "label": "Praxis"
+        "href": "#about",
+        "label": "Philosophie"
     },
     {
         "href": "#team",
@@ -24,7 +20,11 @@ export const sections = [
         "label": "Gutscheine"
     },
     {
+        "href": "#praxis",
+        "label": "Praxis"
+    },
+    {
         "href": "#faq",
-        "label": "FAQ"
+        "label": "Fragen"
     }
 ];

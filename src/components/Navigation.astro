@@ -1,5 +1,5 @@
 ---
-import { phone, practice, mail, routeUrl } from '../content/practice.ts';
+import { phone, practice, routeUrl } from '../content/practice.ts';
 import Symbol from './Symbol.astro';
 interface Props { home?: string }
 const { home = '' } = Astro.props;
@@ -16,7 +16,7 @@ const { home = '' } = Astro.props;
         <a class="wide" href={home + '#faq'}><Symbol name="message" />Fragen</a>
         <a class="desktop" href={home + '#kontakt'}><Symbol name="route" />Kontakt</a>
         <a class="mobile" href={phone.href}><Symbol name="phone" />Anrufen</a>
-        <a class="mobile" href={mail.href}><Symbol name="mail" />E-Mail</a>
+        <a class="mobile" href={home + '#therapien'}><Symbol name="therapy" />Therapien</a>
         <a class="mobile" href={routeUrl} target="_blank" rel="noopener"><Symbol name="route" />Route</a>
         <a href={home + '#menue'}><Symbol name="more" />Menü</a>
     </div>

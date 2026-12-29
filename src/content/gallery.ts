@@ -45,7 +45,7 @@ export const photos = [
     },
     {
         "file": "praxis/praxis_5",
-        "alt": "Freundliches Praxisambiente",
+        "alt": "Hund auf dem geschlossenen Toilettendeckel im Praxis-WC",
         "width": 461,
         "height": 687,
         "widths": []
@@ -62,6 +62,6 @@ export const photos = [
     }
 ];
 
-export const photoSizes = '(max-width: 400px) calc(100vw - 32px), (max-width: 860px) calc(50vw - 26px), 380px';
+export const photoSizes = '(max-width: 560px) 90vw, (max-width: 960px) 44vw, (max-width: 1960px) 30vw, 580px';
 
 export const treatmentRoom = photos.find(({ file }) => file === 'praxis/praxis_2')!;

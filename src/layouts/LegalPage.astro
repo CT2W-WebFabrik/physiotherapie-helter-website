@@ -29,7 +29,7 @@ const { title, home, footerLinks, path, base } = Astro.props;
 <link rel="stylesheet" href="css/legal.css">
 </head>
 <body>
-    <a href="#main" class="skip-link">Zum Inhalt springen</a>
+    {!base && <a href="#main" class="skip-link">Zum Inhalt springen</a>}
     <Navigation home={home} />
 <slot />
     <footer class="footer container panel">

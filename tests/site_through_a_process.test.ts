@@ -43,3 +43,11 @@ test('sitemap and robots point at existing pages', async () => {
 test('sources and tools type-check', () => {
   execFileSync(join(root, 'node_modules/.bin/astro'), ['check'], { cwd: root, stdio: 'pipe', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' } });
 });
+
+test('nested missing paths load the preview from the host root', async () => {
+  const page = await read('404.html');
+  const base = new URL(page.match(/<base href="([^"]+)"/)?.[1] ?? '', 'https://preview.test/a/b');
+  assert.equal(base.href, 'https://preview.test/');
+  assert.equal(new URL('css/base.css', base).pathname, '/css/base.css');
+  assert.equal(new URL('./', base).pathname, '/');
+});

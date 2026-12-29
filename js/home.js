@@ -1,20 +1,10 @@
-function setupDisclosure(buttons, onToggle) {
-    buttons.forEach(btn => btn.addEventListener('click', e => {
-        e.stopPropagation();
-        const wasOpen = btn.getAttribute('aria-expanded') === 'true';
-        buttons.forEach(other => {
-            other.setAttribute('aria-expanded', 'false');
-            onToggle(other, false);
-        });
-        btn.setAttribute('aria-expanded', !wasOpen);
-        onToggle(btn, !wasOpen);
-    }));
+// The links and disclosures also work without this location indicator.
+const links = document.querySelectorAll('.destinations a[href^="#"]');
+function indicateLocation() {
+    for (const link of links) {
+        if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+    }
 }
-const serviceButtons = document.querySelectorAll('.service-more');
-setupDisclosure(serviceButtons, (btn, open) =>
-    document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('open', open));
-document.querySelectorAll('.service-card').forEach(card => card.addEventListener('click', e => {
-    if (!e.target.closest('a, .service-detail')) card.querySelector('.service-more').click();
-}));
-setupDisclosure(document.querySelectorAll('.faq-question'), (btn, open) =>
-    btn.closest('.faq-item').classList.toggle('open', open));
+window.addEventListener('hashchange', indicateLocation);
+indicateLocation();

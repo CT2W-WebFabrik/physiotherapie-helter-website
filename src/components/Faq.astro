@@ -1,21 +1,18 @@
 ---
 import { questions } from '../content/faq.ts';
+import Symbol from './Symbol.astro';
 ---
-    <section class="section section-alt" id="faq">
-        <div class="container">
-            <div class="text-center">
-                <span class="section-label fade-in">Häufige Fragen</span>
-                <h2 class="section-title fade-in">Gut zu wissen</h2>
-                <p class="section-subtitle fade-in">Antworten auf die häufigsten Fragen unserer Patienten.</p>
-            </div>
-            <div class="faq-list">
-                {questions.map(({ question, answer }, index) => <><div class="faq-item fade-in">
-                    <button type="button" class="faq-question" aria-expanded="false" aria-controls={`faq-${index + 1}`}>
-                        {question}
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                    </button>
-                    <div class="faq-answer" id={`faq-${index + 1}`}><div class="faq-answer-inner">{answer.map((segment) => typeof segment === 'string' ? segment : 'strong' in segment ? <strong>{segment.strong}</strong> : <a href={segment.href}>{segment.link}</a>)}</div></div>
-                </div>{'\n'}</>)}
-            </div>
-        </div>
-    </section>
+<section class="section container faq" id="faq">
+    <div>
+        <h2>Häufige Fragen</h2>
+        <p class="intro">Antworten auf die häufigsten Fragen unserer Patienten.</p>
+    </div>
+    <div class="panel">
+        {questions.map(({ question, answer }, index) => (
+            <details id={`faq-${index + 1}`}>
+                <summary><h3>{question}<Symbol name="down" /></h3></summary>
+                <p class="answer">{answer.map(segment => typeof segment === 'string' ? segment : 'strong' in segment ? <strong>{segment.strong}</strong> : <a href={segment.href}>{segment.link}</a>)}</p>
+            </details>
+        ))}
+    </div>
+</section>

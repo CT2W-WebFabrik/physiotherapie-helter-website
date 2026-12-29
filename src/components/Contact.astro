@@ -1,63 +1,29 @@
 ---
-import { address, mail, phone, practice, routeUrl } from '../content/practice.ts';
+import { address, mail, phone, practice, routeUrl, appointments } from '../content/practice.ts';
+import Symbol from './Symbol.astro';
 ---
-    <section class="section" id="kontakt">
-        <div class="container">
-            <div class="text-center">
-                <span class="section-label fade-in">Kontakt</span>
-                <h2 class="section-title fade-in">Wir freuen uns auf Sie</h2>
-                <p class="section-subtitle fade-in">Ob per Anruf oder E-Mail - vereinbaren Sie jetzt Ihren Termin.</p>
-            </div>
-            <div class="contact-grid fade-in">
-                <div class="contact-info-cards">
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        </div>
-                        <div>
-                            <h3>Adresse</h3>
-                            <p>{practice.owner}<br>Physiotherapeutin<br>{address.street}<br>{address.city}</p>
-                        </div>
-                    </div>
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                        </div>
-                        <div>
-                            <h3>Telefon</h3>
-                            <p><a href={phone.href}>{phone.display}</a></p>
-                        </div>
-                    </div>
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
-                        </div>
-                        <div>
-                            <h3>E-Mail</h3>
-                            <p><a href={mail.href}>{mail.address}</a></p>
-                        </div>
-                    </div>
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                        </div>
-                        <div>
-                            <h3>Öffnungszeiten</h3>
-                            <p>Termine nach Vereinbarung</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="map-container">
-                    <a class="map-link" href={routeUrl} target="_blank" rel="noopener">
-                        <picture>
-                            <source srcset="images/karte.avif" type="image/avif">
-                            <source srcset="images/karte.webp" type="image/webp">
-                            <img src="images/karte.jpg" alt={`Karte: Die Praxis liegt am ${address.street} bei den Neckar-Odenwald-Kliniken in Mosbach`} width="960" height="720" loading="lazy" decoding="async">
-                        </picture>
-                        <span class="map-cta">Route planen</span>
-                    </a>
-                    <p class="map-attribution">Karte &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a></p>
-                </div>
-            </div>
+<section class="section container panel contact" id="kontakt">
+    <div>
+        <h2>Kontakt</h2>
+        <p class="intro">Ob per Anruf oder E-Mail - vereinbaren Sie jetzt Ihren Termin.</p>
+        <h3>Öffnungszeiten</h3>
+        <p>{appointments}</p>
+        <h3>Adresse</h3>
+        <p>{practice.owner}<br>Physiotherapeutin<br>{address.street}<br>{address.city}</p>
+        <div class="contact-links">
+            <a href={phone.href}><Symbol name="phone" />{phone.display}</a>
+            <a href={mail.href}><Symbol name="mail" />{mail.address}</a>
         </div>
-    </section>
+    </div>
+    <div>
+        <a class="map-link" href={routeUrl} target="_blank" rel="noopener">
+            <picture>
+                <source srcset="images/karte.avif" type="image/avif">
+                <source srcset="images/karte.webp" type="image/webp">
+                <img src="images/karte.jpg" alt={`Karte: Die Praxis liegt am ${address.street} bei den Neckar-Odenwald-Kliniken in Mosbach`} width="960" height="720" loading="lazy" decoding="async">
+            </picture>
+            <span><Symbol name="route" />Route planen</span>
+        </a>
+        <p class="attribution">Karte &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a></p>
+    </div>
+</section>

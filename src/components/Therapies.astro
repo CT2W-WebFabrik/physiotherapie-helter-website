@@ -25,9 +25,9 @@ const details: Record<string, typeof PainTherapy> = {
                 {group.map(({ id, name, summary }) => {
                     const Detail = details[id];
                     return (
-                        <details id={`svc-${id}`}>
-                            <summary>{name}<Symbol name="down" /></summary>
-                            <div class="answer">
+                        <details>
+                            <summary><h3>{name}<Symbol name="down" /></h3></summary>
+                            <div class="answer" id={`svc-${id}`}>
                                 <p>{summary}</p>
                                 <Detail />
                             </div>

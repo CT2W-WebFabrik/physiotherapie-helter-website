@@ -1,5 +1,5 @@
 .content { margin-block: clamp(2rem, 5vw, 5rem); }
-.content .container { max-width: 72ch; padding: clamp(18px, 4vw, 54px); border-radius: var(--R); background: var(--paper); }
+.content .container { max-width: 72ch; padding: clamp(18px, 4vw, 54px); border-radius: var(--R); background: var(--paper); border: 1px solid var(--line); border-top-color: var(--rim); }
 .content h1 { font-size: clamp(1.75rem, 4vw, 3rem); }
 .content h2 { margin-top: 1.5em; font-size: 1.35rem; }
 .content p { margin-top: 1rem; }
