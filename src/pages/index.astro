@@ -1,5 +1,4 @@
 ---
-import BackToTop from '../components/BackToTop.astro';
 import Contact from '../components/Contact.astro';
 import Courses from '../components/Courses.astro';
 import Faq from '../components/Faq.astro';
@@ -10,7 +9,6 @@ import Hero from '../components/Hero.astro';
 import Icons from '../components/Icons.astro';
 import Navigation from '../components/Navigation.astro';
 import Philosophy from '../components/Philosophy.astro';
-import QuickActions from '../components/QuickActions.astro';
 import Quote from '../components/Quote.astro';
 import SocialTags from '../components/SocialTags.astro';
 import StructuredData from '../components/StructuredData.astro';
@@ -34,8 +32,6 @@ import { canonicalUrl } from '../content/site.ts';
 <StructuredData />
 <link rel="preload" href="images/hero/hero.avif" as="image" type="image/avif" media="(min-width: 1025px)">
 <HeadAssets />
-<script is:inline>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
@@ -57,8 +53,6 @@ import { canonicalUrl } from '../content/site.ts';
 </main>
 
 <Footer />
-<QuickActions />
-<BackToTop />
 
 <script is:inline src="js/home.js"></script>
 </body>

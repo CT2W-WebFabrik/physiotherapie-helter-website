@@ -2,44 +2,33 @@
 import { address, mail, phone, practice } from '../content/practice.ts';
 import { sections } from '../content/navigation.ts';
 import { therapies } from '../content/therapies.ts';
-const footerSections = ['#about', '#praxis', '#team', '#kurse', '#faq'];
+import BackToTop from './BackToTop.astro';
 ---
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <h4>{practice.name}</h4>
-                    <p>Ihr hochqualifiziertes Team für moderne Physiotherapie in Mosbach. Individuelle Behandlung in freundlicher Atmosphäre - bei uns steht der Mensch vor der Diagnose.</p>
-                </div>
-                <div>
-                    <h4>Therapien</h4>
-                    <ul class="footer-links">
-                        {therapies.filter((therapy) => therapy.footerName).map((therapy) => <><li><a href="#therapien">{therapy.footerName}</a></li>{'\n'}</>)}
-                    </ul>
-                </div>
-                <div>
-                    <h4>Informationen</h4>
-                    <ul class="footer-links">
-                        {sections.filter(({ href }) => footerSections.includes(href)).map(({ href, label }) => <><li><a href={href}>{label}</a></li>{'\n'}</>)}
-                    </ul>
-                </div>
-                <div>
-                    <h4>Kontakt</h4>
-                    <ul class="footer-links">
-                        <li>{practice.name}</li>
-                        <li>{address.street}</li>
-                        <li>{address.city}</li>
-                        <li><a href={phone.href}>{phone.display}</a></li>
-                        <li><a href={mail.href}>{mail.address}</a></li>
-                    </ul>
-                </div>
+<footer class="footer container panel">
+    <nav id="menue" aria-label="Alle Abschnitte">
+        <h2>Menü</h2>
+        <div class="footer-grid">
+            <div>
+                {sections.map(({ href, label }) => <a href={href}>{label}</a>)}
+                <a href="#kontakt">Kontakt</a>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Physiotherapie Helter. Alle Rechte vorbehalten.</p>
-                <div class="footer-legal">
-                    <a href="datenschutz.html">Datenschutz</a>
-                    <a href="impressum.html">Impressum</a>
-                </div>
+            <div>
+                <h3>Therapien</h3>
+                {therapies.map(({ id, name }) => <a href={`#svc-${id}`}>{name}</a>)}
+            </div>
+            <div>
+                <h3>{practice.name}</h3>
+                <p>Ihr hochqualifiziertes Team für moderne Physiotherapie in Mosbach. Individuelle Behandlung in freundlicher Atmosphäre - bei uns steht der Mensch vor der Diagnose.</p>
+                <p>{address.street}<br>{address.city}</p>
+                <a href={phone.href}>{phone.display}</a>
+                <a href={mail.href}>{mail.address}</a>
             </div>
         </div>
-    </footer>
+    </nav>
+    <div class="footer-bottom">
+        <p>&copy; 2026 {practice.name}. Alle Rechte vorbehalten.</p>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="impressum.html">Impressum</a>
+        <BackToTop />
+    </div>
+</footer>

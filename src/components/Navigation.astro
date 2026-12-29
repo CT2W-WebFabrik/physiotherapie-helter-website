@@ -1,19 +1,24 @@
 ---
-import { practice } from '../content/practice.ts';
-import { sections } from '../content/navigation.ts';
+import { phone, practice, mail, routeUrl } from '../content/practice.ts';
+import Symbol from './Symbol.astro';
+interface Props { home?: string }
+const { home = '' } = Astro.props;
 ---
-    <nav class="navbar" id="navbar" aria-label="Hauptnavigation">
-        <div class="container">
-            <a href="#hero" class="nav-brand" aria-label="Physiotherapie Helter - Startseite">
-                <img src="images/logo.svg" alt="Physiotherapie Helter Logo" width="40" height="47" loading="eager">
-                <span>{practice.name}</span>
-            </a>
-            <ul class="nav-links" id="navLinks">
-                {sections.map(({ href, label }) => <><li><a href={href}>{label}</a></li>{'\n'}</>)}
-                <li><a href="#kontakt" class="nav-cta">Termin vereinbaren</a></li>
-            </ul>
-            <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
+<nav class="navbar container panel" aria-label="Hauptnavigation">
+    <a class="brand" href={home + '#hero'} aria-label={practice.name + ' – Startseite'}>
+        <img src="images/logo.svg" alt="" width="38" height="38">
+        <span>{practice.name}</span>
+    </a>
+    <div class="destinations">
+        <a class="desktop" href={home + '#therapien'}><Symbol name="therapy" />Therapien</a>
+        <a class="wide" href={home + '#team'}><Symbol name="team" />Team</a>
+        <a class="wide" href={home + '#kurse'}><Symbol name="calendar" />Kurse</a>
+        <a class="wide" href={home + '#faq'}><Symbol name="message" />Fragen</a>
+        <a class="desktop" href={home + '#kontakt'}><Symbol name="route" />Kontakt</a>
+        <a class="mobile" href={phone.href}><Symbol name="phone" />Anrufen</a>
+        <a class="mobile" href={mail.href}><Symbol name="mail" />E-Mail</a>
+        <a class="mobile" href={routeUrl} target="_blank" rel="noopener"><Symbol name="route" />Route</a>
+        <a href={home + '#menue'}><Symbol name="more" />Menü</a>
+    </div>
+    <a class="secondary call" href={phone.href}><Symbol name="phone" /><span>{phone.display}</span></a>
+</nav>
