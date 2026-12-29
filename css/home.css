@@ -118,3 +118,9 @@ details summary h3 { display: flex; align-items: center; justify-content: space-
     .team, .courses, .quote-section { grid-template-columns: 1fr; }
     .team picture { grid-row: 1; width: min(100%, 300px); justify-self: center; }
 }
+@media (max-width: 380px) {
+    .hero { padding: .75rem; }
+    .welcome .primary { font-size: 1rem; }
+    .welcome .primary span { padding-inline: .5rem; }
+    .welcome .primary i { width: 2.4rem; }
+}
