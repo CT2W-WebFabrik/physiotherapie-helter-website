@@ -1,47 +1,12 @@
 ---
-import { phone } from '../content/practice.ts';
-import PhoneIcon from './PhoneIcon.astro';
+import PracticePhoto from './PracticePhoto.astro';
+import QuickActions from './QuickActions.astro';
+import { treatmentRoom } from '../content/gallery.ts';
 ---
-    <section class="hero" id="hero">
-        <div class="container">
-            <div class="hero-grid">
-                <div class="hero-content">
-                    <div class="hero-badge">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                        Physiotherapie in Mosbach
-                    </div>
-                    <h1>Ihre Gesundheit in <span>besten Händen</span></h1>
-                    <p>Unser hochqualifiziertes Team bietet Ihnen ein umfangreiches Leistungsspektrum der modernen Physiotherapie - individuell, persönlich und auf höchstem Niveau.</p>
-                    <div class="hero-actions">
-                        <a href={phone.href} class="btn btn-primary">
-                            <PhoneIcon />
-                            Jetzt anrufen
-                        </a>
-                        <a href="#therapien" class="btn btn-outline">Therapien entdecken</a>
-                    </div>
-                    <div class="hero-stats">
-                        <div class="hero-stat">
-                            <strong>30+</strong>
-                            <p>Jahre Erfahrung</p>
-                        </div>
-                        <div class="hero-stat">
-                            <strong>11</strong>
-                            <p>Therapie&shy;methoden</p>
-                        </div>
-                        <div class="hero-stat">
-                            <strong>100%</strong>
-                            <p>Persönliche Betreuung</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <picture>
-                        <source srcset="images/hero/hero.avif" type="image/avif" media="(min-width: 1025px)">
-                        <source srcset="images/hero/hero.webp" type="image/webp" media="(min-width: 1025px)">
-                        <source srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" media="(max-width: 1024px)">
-                        <img src="images/hero/hero.jpg" alt="Gruppe bei Bewegungsübungen im Freien" width="960" height="340" fetchpriority="high">
-                    </picture>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="hero container panel" id="hero">
+    <div class="welcome">
+        <h1>Physiotherapie in Mosbach</h1>
+        <QuickActions />
+    </div>
+    <PracticePhoto photo={treatmentRoom} featured />
+</section>

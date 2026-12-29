@@ -1,0 +1,15 @@
+---
+import { photos, photoSizes } from '../content/gallery.ts';
+import { sourceSet } from '../lib/images.ts';
+
+interface Props { photo: typeof photos[number]; featured?: boolean }
+const { photo: { file, widths, alt, width, height }, featured } = Astro.props;
+const sizes = featured ? '(max-width: 819px) 92vw, (max-width: 1670px) 48vw, 800px' : photoSizes;
+---
+<picture>
+    {['avif', 'webp'].map((format) => (
+        <source srcset={sourceSet(file, widths, format)} sizes={widths.length ? sizes : undefined} type={`image/${format}`} />
+    ))}
+    <img src={`images/${file}.jpg`} alt={alt} width={width} height={height}
+        loading={featured ? 'eager' : 'lazy'} fetchpriority={featured ? 'high' : undefined} decoding="async">
+</picture>

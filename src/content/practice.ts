@@ -18,3 +18,5 @@ export const phone = {
 export const mail = { address: 'info@physiotherapie-helter.de', href: 'mailto:info@physiotherapie-helter.de' };
 
 export const routeUrl = 'https://www.google.com/maps/dir/?api=1&destination=Knopfweg+1%2F1%2C+74821+Mosbach';
+
+export const appointments = 'Termine nach Vereinbarung';
