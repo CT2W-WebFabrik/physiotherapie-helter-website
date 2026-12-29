@@ -77,7 +77,7 @@ details[open] { background: var(--paper); border-radius: var(--R); }
 .principles p, .team h3 + p, .courses p { margin-top: .75rem; max-width: 64ch; }
 .quote-section, .team, .vouchers, .contact { align-items: center; }
 .quote-section { grid-template-columns: minmax(0, 1.5fr) 1fr; }
-.quote-section img, .team img, .gallery a, .map-link img { border-radius: var(--r); }
+.quote-section img, .team img, .photo-row > div, .map-link img { border-radius: var(--r); }
 blockquote { font-size: var(--headline); font-weight: 580; letter-spacing: -.025em; line-height: 1.2; text-wrap: balance; }
 cite { display: block; font-size: var(--body); font-style: normal; font-weight: 400; margin-top: 1em; }
 .team { grid-template-columns: minmax(0, 1fr) min(34%, 404px); }
@@ -90,10 +90,11 @@ cite { display: block; font-size: var(--body); font-style: normal; font-weight: 
 li::marker { color: var(--accent); }
 .courses, .vouchers, .contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .courses ul { display: flex; flex-wrap: wrap; column-gap: 2rem; }
-.gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; }
-.gallery a { display: block; justify-self: center; }
-.gallery img { max-height: min(38vw, 23rem); }
-.gallery a:hover { outline: 3px solid var(--accent); outline-offset: 3px; }
+/* Ratios of the three originals in each row, keeping the image credits in view. */
+.photo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.photo-row:last-child { grid-template-columns: 1.49fr .671fr 1.317fr; }
+.photo-row > div { min-width: 0; overflow: hidden; }
+.gallery img { width: 100%; }
 .faq { grid-template-columns: 1fr 2fr; }
 .contact-links a, .map-link span { display: flex; width: fit-content; align-items: center; gap: .55rem; min-height: var(--touch); }
 .map-link { display: block; }
@@ -103,19 +104,17 @@ details summary h3 { display: flex; align-items: center; justify-content: space-
 .answer { scroll-margin-block-start: 5rem; }
 .actions .secondary svg { width: 1.45rem; height: 1.45rem; }
 .actions .secondary { gap: .65rem; }
-.hero picture, .gallery .room { overflow: hidden; border-radius: var(--r); }
+.hero picture { overflow: hidden; border-radius: var(--r); }
 .hero img, .gallery .room img { transform: scale(1.02); }
 @media (max-width: 960px) {
     .principles, .faq, .vouchers, .contact { grid-template-columns: 1fr; }
-    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding: .75rem; }
+    .photo-row { display: contents; }
+    .photo-row:last-child > div:nth-child(2) { justify-self: center; width: 51%; }
     .map-link img { max-height: none; }
     .team { align-items: start; }
 }
 @media (max-width: 760px) {
     .team, .courses, .quote-section { grid-template-columns: 1fr; }
     .team picture { grid-row: 1; width: min(100%, 300px); justify-self: center; }
-}
-@media (max-width: 560px) {
-    .gallery { grid-template-columns: 1fr; }
-    .gallery img { max-height: 21rem; }
 }

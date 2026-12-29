@@ -10,13 +10,11 @@ import Icons from '../components/Icons.astro';
 import Navigation from '../components/Navigation.astro';
 import Philosophy from '../components/Philosophy.astro';
 import Quote from '../components/Quote.astro';
-import SocialTags from '../components/SocialTags.astro';
 import StructuredData from '../components/StructuredData.astro';
 import Team from '../components/Team.astro';
 import Therapies from '../components/Therapies.astro';
 import Vouchers from '../components/Vouchers.astro';
 import { phone, practice } from '../content/practice.ts';
-import { canonicalUrl } from '../content/site.ts';
 ---
 <html lang="de">
 <head>
@@ -25,10 +23,7 @@ import { canonicalUrl } from '../content/site.ts';
 <title>{practice.title}</title>
 <meta name="description" content={`${practice.name} in Mosbach - Ihr hochqualifiziertes Team für ${practice.services}. Jetzt Termin vereinbaren: ${phone.hyphenated}`}>
 <meta name="author" content={practice.name}>
-<meta name="robots" content="index, follow">
-<link rel="canonical" href={canonicalUrl}>
 <Icons />
-<SocialTags />
 <StructuredData />
 <HeadAssets />
 <link rel="stylesheet" href="css/home.css">
@@ -52,7 +47,5 @@ import { canonicalUrl } from '../content/site.ts';
 </main>
 
 <Footer />
-
-<script is:inline src="js/home.js"></script>
 </body>
 </html>

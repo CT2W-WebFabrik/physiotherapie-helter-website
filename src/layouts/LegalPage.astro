@@ -3,17 +3,15 @@ import Navigation from '../components/Navigation.astro';
 import HeadAssets from '../components/HeadAssets.astro';
 import Icons from '../components/Icons.astro';
 import { practice } from '../content/practice.ts';
-import { canonicalUrl } from '../content/site.ts';
 
 interface Props {
     title: string;
     home: string;
     footerLinks: [string, string][];
-    path?: string;
     base?: string;
 }
 
-const { title, home, footerLinks, path, base } = Astro.props;
+const { title, home, footerLinks, base } = Astro.props;
 ---
 <html lang="de">
 <head>
@@ -21,15 +19,12 @@ const { title, home, footerLinks, path, base } = Astro.props;
 {base && <base href={base}>}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{`${title} | ${practice.name} Mosbach`}</title>
-<meta name="robots" content={path ? 'noindex, follow' : 'noindex'}>
-{path && <link rel="canonical" href={`${canonicalUrl}${path}`}>}
 <Icons />
 <HeadAssets />
-
 <link rel="stylesheet" href="css/legal.css">
 </head>
 <body>
-    {!base && <a href="#main" class="skip-link">Zum Inhalt springen</a>}
+{!base && <a href="#main" class="skip-link">Zum Inhalt springen</a>}
     <Navigation home={home} />
 <slot />
     <footer class="footer container panel">

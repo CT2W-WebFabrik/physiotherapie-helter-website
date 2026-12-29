@@ -6,10 +6,14 @@ import PracticePhoto from './PracticePhoto.astro';
     <h2>Unsere Praxis</h2>
     <p class="intro">Lichtdurchflutete, abgeschlossene Behandlungsräume für Ihre Privatsphäre und Ihr Wohlbefinden.</p>
     <div class="gallery panel">
-        {photos.map(photo => (
-            <a class:list={{ room: photo.file.startsWith('praxis/') }} href={`images/${photo.file}.jpg`} aria-label={`${photo.alt} – Foto vergrößern`}>
-                <PracticePhoto photo={photo} />
-            </a>
+        {[photos.slice(0, 3), photos.slice(3)].map(row => (
+            <div class="photo-row">
+                {row.map(photo => (
+                    <div class:list={{ room: photo.file.startsWith('praxis/') }}>
+                        <PracticePhoto photo={photo} />
+                    </div>
+                ))}
+            </div>
         ))}
     </div>
 </section>

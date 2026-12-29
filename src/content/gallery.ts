@@ -62,6 +62,6 @@ export const photos = [
     }
 ];
 
-export const photoSizes = '(max-width: 560px) 90vw, (max-width: 960px) 44vw, (max-width: 1960px) 30vw, 580px';
+export const photoSizes = '(max-width: 960px) 44vw, (max-width: 1960px) 38vw, 730px';
 
 export const treatmentRoom = photos.find(({ file }) => file === 'praxis/praxis_2')!;

@@ -35,9 +35,14 @@ test('local links, anchors and assets resolve', async () => {
   assert.deepEqual(findBrokenLinks(sources, files, { basePath, addresses: [canonicalUrl, pagesUrl] }), []);
 });
 
-test('sitemap and robots point at existing pages', async () => {
-  const listed = [...(await read('sitemap.xml') + await read('robots.txt')).matchAll(/(?:<loc>|Sitemap: )([^<\s]+)/g)].map(([, url]) => url);
-  assert.deepEqual(listed, [canonicalUrl, `${canonicalUrl}sitemap.xml`]);
+test('the preview excludes every page from indexing and discovery', async () => {
+  for (const name of pages) {
+    const html = await read(name);
+    assert.deepEqual([...html.matchAll(/<meta name="robots" content="([^"]+)"/g)].map(match => match[1]), ['noindex, nofollow'], name);
+    assert.equal(html.includes('rel="canonical"'), false, name);
+  }
+  assert.equal(await read('robots.txt'), 'User-agent: *\nDisallow: /\n');
+  assert.equal(await read('sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>\n');
 });
 
 test('sources and tools type-check', () => {
