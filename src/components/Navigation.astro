@@ -1,19 +1,43 @@
 ---
-import { phone, practice } from '../content/practice.ts';
+import { address, mail, phone, practice, routeUrl } from '../content/practice.ts';
 import Symbol from './Symbol.astro';
 interface Props { home?: string; start?: boolean }
-const { home = '', start = false } = Astro.props;
+const { home = '' } = Astro.props;
+const sections = [
+    ['hero', 'Start'],
+    ['about', 'Praxis'],
+    ['therapien', 'Therapien'],
+    ['kurse', 'Kurse'],
+    ['team', 'Team'],
+    ['gutscheine', 'Gutscheine'],
+    ['faq', 'Fragen'],
+    ['kontakt', 'Kontakt'],
+];
 ---
-<nav class:list={['bar', { start }]} aria-label="Hauptnavigation">
+<nav class="bar" aria-label="Hauptnavigation">
     <div class="container">
         <a class="brand" href={home + '#hero'} aria-label={practice.name + ' – Startseite'}><img src="images/logo.svg" alt="" width="70" height="82"></a>
-        <a href={home + '#therapien'}>Therapien</a>
-        <a class="wide" href={home + '#kurse'}>Kurse</a>
-        <a class="wide" href={home + '#team'}>Team</a>
-        <a class="wide" href={home + '#gutscheine'}>Gutscheine</a>
-        <a class="wide" href={home + '#faq'}>Fragen</a>
-        <a class="wide" href={home + '#kontakt'}>Kontakt</a>
-        <a class="small" href={home + '#menue'}>Menü</a>
-        <a class="call" href={phone.href}><Symbol name="phone" /><span class="wide">{phone.display}</span><span class="small">Anrufen</span></a>
+        {sections.slice(1).map(([id, name]) => <a class={`direct to-${id}`} href={`${home}#${id}`}>{name}</a>)}
+        <button type="button" class="menu" popovertarget="navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20" /></svg>
+            Menü
+        </button>
+        <a class="call" href={phone.href} aria-label={`Anrufen: ${phone.display}`}><Symbol name="phone" /><span>{phone.display.replace('\u00a0', ' ')}</span></a>
+    </div>
+    <div id="navigation" popover="auto">
+        <div class="menu-heading">
+            <strong>Menü</strong>
+            <button type="button" popovertarget="navigation" popovertargetaction="hide">
+                Schließen
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19" /></svg>
+            </button>
+        </div>
+        <ul>
+            {sections.map(([id, name]) => <li><a href={`${home}#${id}`}>{name}<Symbol name="arrow" /></a></li>)}
+        </ul>
+        <div class="menu-contact">
+            <a href={routeUrl} target="_blank" rel="noopener"><Symbol name="route" /><span>{address.street}, {address.city}</span></a>
+            <a href={mail.href}><Symbol name="mail" /><span>{mail.address}</span></a>
+        </div>
     </div>
 </nav>
