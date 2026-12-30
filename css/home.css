@@ -135,6 +135,7 @@ details summary h3 { display: flex; align-items: center; justify-content: space-
     .hero .name { view-timeline: --name block; }
     .navbar.start { justify-content: flex-start; }
     .navbar.start .call { margin-left: auto; }
+    @supports not (animation-timeline: view()) { .navbar.start .brand span { display: none; } }
     @supports (animation-timeline: view()) {
         .navbar.start .brand { overflow: hidden; white-space: nowrap; min-width: 0; animation: take-over linear both; animation-timeline: --name; animation-range: exit 40% exit 100%; }
     }
