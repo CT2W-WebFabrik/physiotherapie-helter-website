@@ -27,8 +27,8 @@ const { title, home, footerLinks, base } = Astro.props;
 {!base && <a href="#main" class="skip-link">Zum Inhalt springen</a>}
     <Navigation home={home} />
 <slot />
-    <footer class="footer container panel">
-        <div class="footer-bottom">
+    <footer class="footer">
+        <div class="container legal">
             <p>&copy; 2026 {practice.name}</p>{footerLinks.map(([href, label]) => <a href={href}>{label}</a>)}
         </div>
     </footer>

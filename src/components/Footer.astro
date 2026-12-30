@@ -1,34 +1,16 @@
 ---
-import { address, mail, phone, practice } from '../content/practice.ts';
-import { sections } from '../content/navigation.ts';
+import { practice } from '../content/practice.ts';
 import { therapies } from '../content/therapies.ts';
-import BackToTop from './BackToTop.astro';
+const sections = [['#hero', 'Start'], ['#therapien', 'Therapien'], ['#kurse', 'Kurse'], ['#team', 'Team'], ['#gutscheine', 'Gutscheine'], ['#faq', 'Fragen'], ['#kontakt', 'Kontakt']];
 ---
-<footer class="footer container panel">
-    <nav id="menue" aria-label="Alle Abschnitte">
-        <h2>Menü</h2>
-        <div class="footer-grid">
-            <div>
-                {sections.map(({ href, label }) => <a href={href}>{label}</a>)}
-                <a href="#kontakt">Kontakt</a>
-            </div>
-            <div>
-                <h3>Therapien</h3>
-                {therapies.map(({ id, name }) => <a href={`#svc-${id}`}>{name}</a>)}
-            </div>
-            <div>
-                <h3>{practice.name}</h3>
-                <p>Ihr hochqualifiziertes Team für moderne Physiotherapie in Mosbach. Individuelle Behandlung in freundlicher Atmosphäre - bei uns steht der Mensch vor der Diagnose.</p>
-                <p>{address.street}<br>{address.city}</p>
-                <a href={phone.href}>{phone.display}</a>
-                <a href={mail.href}>{mail.address}</a>
-            </div>
-        </div>
+<footer class="footer">
+    <nav class="container" id="menue" aria-label="Alle Abschnitte">
+        <ul class="big">{sections.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+        <ul>{therapies.map(({ id, name }) => <li><a href={`#svc-${id}`}>{name}</a></li>)}</ul>
     </nav>
-    <div class="footer-bottom">
-        <p>&copy; 2026 {practice.name}. Alle Rechte vorbehalten.</p>
+    <div class="container legal">
+        <p>&copy; 2026 {practice.name}</p>
         <a href="datenschutz.html">Datenschutz</a>
         <a href="impressum.html">Impressum</a>
-        <BackToTop />
     </div>
 </footer>

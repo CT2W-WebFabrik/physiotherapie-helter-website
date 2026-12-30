@@ -1,24 +1,19 @@
 ---
-import { phone, practice, routeUrl } from '../content/practice.ts';
+import { phone, practice } from '../content/practice.ts';
 import Symbol from './Symbol.astro';
 interface Props { home?: string; start?: boolean }
 const { home = '', start = false } = Astro.props;
 ---
-<nav class:list={["navbar container panel", { start }]} aria-label="Hauptnavigation">
-    <a class="brand" href={home + '#hero'} aria-label={practice.name + ' – Startseite'}>
-        <img src="images/logo.svg" alt="" width="38" height="38">
-        <span>{practice.name}</span>
-    </a>
-    <div class="destinations">
-        <a class="desktop" href={home + '#therapien'}><Symbol name="therapy" />Therapien</a>
-        <a class="wide" href={home + '#team'}><Symbol name="team" />Team</a>
-        <a class="wide" href={home + '#kurse'}><Symbol name="calendar" />Kurse</a>
-        <a class="wide" href={home + '#faq'}><Symbol name="message" />Fragen</a>
-        <a class="desktop" href={home + '#kontakt'}><Symbol name="route" />Kontakt</a>
-        <a class="mobile" href={phone.href}><Symbol name="phone" />Anrufen</a>
-        <a class="mobile" href={home + '#therapien'}><Symbol name="therapy" />Therapien</a>
-        <a class="mobile" href={routeUrl} target="_blank" rel="noopener"><Symbol name="route" />Route</a>
-        <a href={home + '#menue'}><Symbol name="more" />Menü</a>
+<nav class:list={['bar', { start }]} aria-label="Hauptnavigation">
+    <div class="container">
+        <a class="brand" href={home + '#hero'} aria-label={practice.name + ' – Startseite'}><img src="images/logo.svg" alt="" width="70" height="82"></a>
+        <a href={home + '#therapien'}>Therapien</a>
+        <a class="wide" href={home + '#kurse'}>Kurse</a>
+        <a class="wide" href={home + '#team'}>Team</a>
+        <a class="wide" href={home + '#gutscheine'}>Gutscheine</a>
+        <a class="wide" href={home + '#faq'}>Fragen</a>
+        <a class="wide" href={home + '#kontakt'}>Kontakt</a>
+        <a class="small" href={home + '#menue'}>Menü</a>
+        <a class="call" href={phone.href}><Symbol name="phone" /><span class="wide">{phone.display}</span><span class="small">Anrufen</span></a>
     </div>
-    <a class="secondary call" href={phone.href}><Symbol name="phone" /><span>{phone.display}</span></a>
 </nav>

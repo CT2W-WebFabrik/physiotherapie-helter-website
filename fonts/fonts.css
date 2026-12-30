@@ -1,7 +1,7 @@
 @font-face {
-    font-family: Geist;
-    font-weight: 100 900;
+    font-family: Ysabeau;
+    font-weight: 1 1000;
     font-display: swap;
-    src: url(geist.woff2) format('woff2');
+    src: url(ysabeau.woff2) format('woff2');
 }
-:root { --font: Geist, system-ui, sans-serif; }
+:root { --font: Ysabeau, Optima, Candara, system-ui, sans-serif; }

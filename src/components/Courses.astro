@@ -1,15 +1,16 @@
 ---
 import { courses } from '../content/courses.ts';
+import Photo from './Photo.astro';
 ---
-<section class="section container" id="kurse">
-    <h2>Präventionskurse</h2>
-    <p class="intro">Bewegung ist die beste Medizin - entdecken Sie unsere Kursangebote.</p>
-    <div class="courses">
+<section class="courses" id="kurse">
+    <Photo file="wald" widths={[960, 1920]} height={680} alt="Kursgruppe im Wald, alle strecken die Arme nach oben" />
+    <div class="container">
+        <h2>Kurse, auch draußen</h2>
         {courses.map(({ name, text, features }) => (
-            <div class="panel">
+            <div>
                 <h3>{name}</h3>
                 <p>{text}</p>
-                <ul>{features.map(feature => <li>{feature}</li>)}</ul>
+                <p class="words">{features.join(' · ')}</p>
             </div>
         ))}
     </div>

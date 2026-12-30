@@ -1,20 +1,15 @@
 ---
 import { skills } from '../content/team.ts';
+import { practice } from '../content/practice.ts';
 ---
-<section class="section container panel team" id="team">
-    <div>
-        <h2>Unser Team</h2>
-        <p class="intro">Unser Team schöpft aus einem großen Pool von Erfahrungen, Kursen und Lehrgängen.</p>
-        <h3>Ihre Gesundheit in besten Händen</h3>
-        <p>Unser hochqualifiziertes Team bietet Ihnen ein umfangreiches Leistungsspektrum der modernen Physiotherapie - individuell, persönlich und auf höchstem Niveau.</p>
-        <p class="experience">30+ Jahre Erfahrung · 11 Therapiemethoden · 100% Persönliche Betreuung</p>
-        <h3>Qualifikationen &amp; Kompetenzen</h3>
-        <p>Unser hochqualifiziertes Team bietet Ihnen eine breite Palette an Therapiemethoden:</p>
-        <ul>{skills.map(skill => <li>{skill}</li>)}</ul>
+<section class="team" id="team">
+    <div class="container">
+        <img src="images/neu/team.webp" alt="Das Team der Physiotherapie Helter in Mosbach" width="1010" height="1395" loading="lazy" decoding="async">
+        <div>
+            <h2>Mehr als 30 Jahre Erfahrung</h2>
+            <p class="lead">{practice.owner}, Physiotherapeutin, und ihr Team behandeln Sie persönlich und bilden sich stetig fort.</p>
+            <h3>Das können wir</h3>
+            <ul>{skills.map(skill => <li>{skill}</li>)}</ul>
+        </div>
     </div>
-    <picture>
-        <source srcset="images/das-team.avif" type="image/avif">
-        <source srcset="images/das-team.webp" type="image/webp">
-        <img src="images/das-team.jpg" alt="Das Team der Physiotherapie Helter in Mosbach" width="404" height="558" loading="lazy" decoding="async">
-    </picture>
 </section>

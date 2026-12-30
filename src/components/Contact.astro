@@ -1,29 +1,25 @@
 ---
-import { address, mail, phone, practice, routeUrl, appointments } from '../content/practice.ts';
+import { address, appointments, mail, phone, practice, routeUrl } from '../content/practice.ts';
 import Symbol from './Symbol.astro';
 ---
-<section class="section container panel contact" id="kontakt">
-    <div>
-        <h2>Kontakt</h2>
-        <p class="intro">Ob per Anruf oder E-Mail - vereinbaren Sie jetzt Ihren Termin.</p>
-        <h3>Öffnungszeiten</h3>
-        <p>{appointments}</p>
-        <h3>Adresse</h3>
-        <p>{practice.owner}<br>Physiotherapeutin<br>{address.street}<br>{address.city}</p>
-        <div class="contact-links">
-            <a href={phone.href}><Symbol name="phone" />{phone.display}</a>
-            <a href={mail.href}><Symbol name="mail" />{mail.address}</a>
+<section class="contact" id="kontakt">
+    <div class="container">
+        <div>
+            <h2>{appointments}</h2>
+            <a class="number" href={phone.href}>{phone.display}</a>
+            <a class="line" href={mail.href}><Symbol name="mail" /><span>{mail.address}</span></a>
+            <address>{practice.name}<br>{address.street}<br>{address.city}</address>
         </div>
-    </div>
-    <div>
-        <a class="map-link" href={routeUrl} target="_blank" rel="noopener">
-            <picture>
-                <source srcset="images/karte.avif" type="image/avif">
-                <source srcset="images/karte.webp" type="image/webp">
-                <img src="images/karte.jpg" alt={`Karte: Die Praxis liegt am ${address.street} bei den Neckar-Odenwald-Kliniken in Mosbach`} width="960" height="720" loading="lazy" decoding="async">
-            </picture>
-            <span><Symbol name="route" />Route planen</span>
-        </a>
-        <p class="attribution">Karte &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a></p>
+        <div>
+            <a class="map" href={routeUrl} target="_blank" rel="noopener">
+                <picture>
+                    <source srcset="images/karte.avif" type="image/avif">
+                    <source srcset="images/karte.webp" type="image/webp">
+                    <img src="images/karte.jpg" alt={`Karte: Die Praxis liegt am ${address.street} bei den Neckar-Odenwald-Kliniken in Mosbach`} width="960" height="720" loading="lazy" decoding="async">
+                </picture>
+                <span class="secondary"><Symbol name="route" />Route planen</span>
+            </a>
+            <p class="attribution">Karte &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a></p>
+        </div>
     </div>
 </section>

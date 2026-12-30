@@ -1,24 +1,19 @@
 ---
 import { mail, phone } from '../content/practice.ts';
 import { vouchers } from '../content/vouchers.ts';
-import Action from './Action.astro';
+import Photo from './Photo.astro';
 import Symbol from './Symbol.astro';
 ---
-<section class="section container panel vouchers" id="gutscheine">
+<section class="container vouchers" id="gutscheine">
     <div>
-        <h2>Gutscheine verschenken</h2>
-        <p class="intro">Schenken Sie Gesundheit und Wohlbefinden - mit unseren individuellen Gutscheinen.</p>
+        <h2>Eine Massage verschenken</h2>
+        <Photo file="gutschein" widths={[960, 1440]} height={626} sizes="(max-width: 819px) 92vw, 50vw" alt="Gutschein der Praxis mit Schleife vor gepunkteten Geschenktüten" />
         <div class="actions">
-            <Action href={phone.href}>Gutschein anfragen</Action>
-            <a class="secondary" href={`${mail.href}?subject=Gutschein`}><Symbol name="mail" />Per E-Mail anfragen</a>
+            <a class="secondary" href={phone.href}><Symbol name="phone" />Gutschein bestellen</a>
+            <a class="secondary" href={`${mail.href}?subject=Gutschein`}><Symbol name="mail" />Per E-Mail bestellen</a>
         </div>
     </div>
-    <div>
-        {vouchers.map(({ name, text }) => (
-            <details>
-                <summary><h3>{name}<Symbol name="down" /></h3></summary>
-                <p class="answer">{text}</p>
-            </details>
-        ))}
-    </div>
+    <dl>
+        {vouchers.map(({ name, text }) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+    </dl>
 </section>

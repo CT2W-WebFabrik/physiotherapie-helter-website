@@ -1,17 +1,6 @@
-.content { margin-block: clamp(2rem, 5vw, 5rem); }
-.content .container {
-    --pad: clamp(18px, 4vw, 54px);
-    max-width: 72ch;
-    padding: var(--pad);
-    border-radius: var(--R);
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-top-color: var(--rim);
-}
-@media (min-width: 100rem) {
-    .content .container { max-width: calc(var(--measure) + 2 * var(--pad) + 2px); }
-}
-.content h1 { font-size: clamp(1.75rem, 4vw, 3rem); }
-.content h2 { margin-top: 1.5em; font-size: 1.35rem; }
+.content { padding-block: var(--space); }
+.content .container > * { max-width: 34em; }
+.content h1 { font-size: var(--huge); margin-bottom: 3rem; }
+.content h2 { margin-top: 1.6em; font-size: 1.75rem; }
 .content p { margin-top: 1rem; }
-.content .primary { margin-top: var(--gap); }
+.content .primary { margin-top: 2rem; }

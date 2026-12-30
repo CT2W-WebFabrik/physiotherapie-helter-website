@@ -1,16 +1,40 @@
 ---
-import PracticePhoto from './PracticePhoto.astro';
-import QuickActions from './QuickActions.astro';
-import { treatmentRoom } from '../content/gallery.ts';
-import { address, practice } from '../content/practice.ts';
+import Action from './Action.astro';
+import Photo from './Photo.astro';
+import Symbol from './Symbol.astro';
+import { ribbon } from '../lib/band.ts';
+import { address, appointments, mail, phone, practice, routeUrl } from '../content/practice.ts';
+const left = ribbon([[392, 92], [345, -30], [265, -110], [205, -420]], 43, .53);
+const right = ribbon([[483, 93], [530, -40], [640, -110], [690, -420]], 43, .4);
 ---
-<section class="hero container panel" id="hero">
-    <div class="welcome">
-        <h1 class="name">
-            <img src="images/logo.svg" alt="" width="70" height="82">
-            <span>{practice.name} <small>in {address.locality}</small></span>
-        </h1>
-        <QuickActions />
+<section class="hero" id="hero">
+    <h1 class="container">{practice.name}</h1>
+    <div class="container reach">
+        <div>
+            <Action href={phone.href}>Anrufen <b>{phone.display}</b></Action>
+            <p>{appointments}</p>
+        </div>
+        <div>
+            <a class="line" href={routeUrl} target="_blank" rel="noopener"><Symbol name="route" /><span>{address.street}, {address.city}</span></a>
+            <a class="line" href={mail.href}><Symbol name="mail" /><span>{mail.address}</span></a>
+        </div>
     </div>
-    <PracticePhoto photo={treatmentRoom} featured />
+    <!-- The bands continue the ones the man in the middle holds: same straight lines, in the coordinates of the photo. -->
+    <div class="meadow">
+        <Photo file="wiese" widths={[960, 1920]} height={680} sizes="(max-width: 819px) 250vw, 100vw" alt="Kursgruppe auf einer Wiese, alle spannen ein Übungsband zu einem Kreuz" first />
+        <svg class="bands" viewBox="0 0 960 340" aria-hidden="true">
+            <defs>
+                <linearGradient id="front" x1="0" x2="1" y2=".4"><stop offset="0" class="mid" /><stop offset=".45" class="light" /><stop offset="1" class="mid" /></linearGradient>
+                <linearGradient id="back" x1="0" x2="1" y1="1" y2="0"><stop offset="0" class="dark" /><stop offset="1" class="mid" /></linearGradient>
+            </defs>
+            <g class="up">
+                <path fill="url(#front)" d={left.front} /><path fill="url(#back)" d={left.back} />
+                <path fill="url(#front)" d={right.front} /><path fill="url(#back)" d={right.back} />
+            </g>
+            <g class="down">
+                <path d="M388 256 394 260Q372 304 352 341H296Q350 306 388 256Z" />
+                <path d="M481 256 475 260Q497 304 517 341H573Q519 306 481 256Z" />
+            </g>
+        </svg>
+    </div>
 </section>

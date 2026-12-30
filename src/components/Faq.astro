@@ -1,18 +1,19 @@
 ---
 import { questions } from '../content/faq.ts';
+import Photo from './Photo.astro';
 import Symbol from './Symbol.astro';
 ---
-<section class="section container faq" id="faq">
-    <div>
-        <h2>Häufige Fragen</h2>
-        <p class="intro">Antworten auf die häufigsten Fragen unserer Patienten.</p>
-    </div>
-    <div class="panel">
-        {questions.map(({ question, answer }, index) => (
-            <details id={`faq-${index + 1}`}>
-                <summary><h3>{question}<Symbol name="down" /></h3></summary>
-                <p class="answer">{answer.map(segment => typeof segment === 'string' ? segment : 'strong' in segment ? <strong>{segment.strong}</strong> : <a href={segment.href}>{segment.link}</a>)}</p>
-            </details>
-        ))}
+<section class="faq" id="faq">
+    <Photo file="uebungsraum" widths={[960, 1920]} height={680} alt="Übungsraum mit roten Matten, Sprossenwand, Gymnastikbällen und Hanteln" />
+    <div class="container">
+        <h2>Vor Ihrem ersten Termin</h2>
+        <div class="list">
+            {questions.map(({ question, answer }, index) => (
+                <details id={`faq-${index + 1}`} name="frage">
+                    <summary><h3>{question}</h3><Symbol name="down" /></summary>
+                    <p class="answer">{answer.map(segment => typeof segment === 'string' ? segment : 'strong' in segment ? <strong>{segment.strong}</strong> : <a href={segment.href}>{segment.link}</a>)}</p>
+                </details>
+            ))}
+        </div>
     </div>
 </section>
