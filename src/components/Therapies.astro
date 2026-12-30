@@ -16,9 +16,7 @@ const details: Record<string, typeof PainTherapy> = {
     'hausbesuche': HomeVisits,
 };
 ---
-<section class="container therapies" id="therapien">
-    <h2>Therapien</h2>
-    <div class="list">
+<div class="container list">
         {therapies.map(({ id, name, summary }) => {
             const Detail = details[id];
             return (
@@ -30,5 +28,4 @@ const details: Record<string, typeof PainTherapy> = {
                 </details>
             );
         })}
-    </div>
-</section>
+</div>

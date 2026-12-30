@@ -1,7 +1,7 @@
 ---
 import { address, mail, phone, practice } from '../content/practice.ts';
 import { questions } from '../content/faq.ts';
-import { canonicalUrl, geo, openingHours } from '../content/site.ts';
+import { canonicalUrl, geo } from '../content/site.ts';
 import { offerOrder, therapies } from '../content/therapies.ts';
 import { faqPage, localBusiness } from '../lib/structured-data.ts';
 
@@ -15,7 +15,6 @@ const business = localBusiness({
     locality: address.locality,
     postalCode: address.postalCode,
     ...geo,
-    ...openingHours,
     offers: offerOrder.map((id) => therapies.find((therapy) => therapy.id === id)!.offerName),
 });
 ---

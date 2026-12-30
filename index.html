@@ -28,18 +28,6 @@
         "latitude": 49.35589,
         "longitude": 9.15331
     },
-    "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday"
-        ],
-        "opens": "08:00",
-        "closes": "18:00"
-    },
     "priceRange": "$$",
     "sameAs": [],
     "hasOfferCatalog": {
@@ -204,21 +192,70 @@
 </section>
 <section class="promise" id="about">
     <div class="container">
-        <h2>Der Mensch steht vor der Diagnose.</h2>
-        <ul>
-            <li>Sie werden immer vom gleichen Therapeuten betreut.</li>
-            <li>Ihr Laken ist frisch und trägt Ihren Namen.</li>
-            <li>Auf Wunsch kommen wir zu Ihnen nach Hause oder ins Pflegeheim.</li>
-        </ul>
+        <div>
+            <h2>Der Mensch steht vor der Diagnose.</h2>
+            <p>Sie werden immer vom gleichen Therapeuten betreut.</p>
+            <p>Auf Wunsch kommen wir zu Ihnen nach Hause oder ins Pflegeheim.</p>
+        </div>
+        <div class="sheet">
+            <p>Ihr Laken ist frisch und trägt Ihren Namen.</p>
+            <p class="name" aria-hidden="true">Ihr Name</p>
+        </div>
     </div>
     <picture>
     <source srcset="images/neu/behandlungsraum-960.webp 960w, images/neu/behandlungsraum-1920.webp 1920w" sizes="100vw" type="image/webp">
     <img src="images/neu/behandlungsraum-1920.jpg" alt="Behandlungsraum mit türkiser Liege, roten Lagerungsrollen und Spiegelwand" width="1920" height="680" loading="lazy" decoding="async">
 </picture>
 </section>
-<section class="container therapies" id="therapien">
-    <h2>Therapien</h2>
-    <div class="list">
+<section class="therapies" id="therapien">
+    <div class="container finder">
+        <h2 id="frage">Wo tut es weh?</h2>
+        <div role="radiogroup" aria-labelledby="frage" class="figure">
+            <img src="images/bewegung.svg" width="760" height="640" alt="" loading="lazy">
+            <label class="kopf">
+                    <input type="radio" name="stelle" value="kopf" aria-describedby="antwort-kopf">
+                    <span>Kopf</span>
+                </label><label class="nacken">
+                    <input type="radio" name="stelle" value="nacken" aria-describedby="antwort-nacken">
+                    <span>Nacken &amp; Schulter</span>
+                </label><label class="ruecken">
+                    <input type="radio" name="stelle" value="ruecken" checked aria-describedby="antwort-ruecken">
+                    <span>Rücken</span>
+                </label><label class="knie">
+                    <input type="radio" name="stelle" value="knie" aria-describedby="antwort-knie">
+                    <span>Knie &amp; Gelenke</span>
+                </label><label class="schwellung">
+                    <input type="radio" name="stelle" value="schwellung" aria-describedby="antwort-schwellung">
+                    <span>Schwellungen</span>
+                </label><label class="fuss">
+                    <input type="radio" name="stelle" value="fuss" aria-describedby="antwort-fuss">
+                    <span>Füße</span>
+                </label>
+        </div>
+        <div class="answers" aria-live="polite">
+            <div class="kopf">
+                    <h3>Kopf</h3>
+                    <p id="antwort-kopf">Bei Migräne ergänzen wir die ärztliche Behandlung mit Übungen und Entspannungstechniken für den Alltag.</p>
+                </div><div class="nacken">
+                    <h3>Nacken &amp; Schulter</h3>
+                    <p id="antwort-nacken">Bei Migräne behandeln wir Verspannungen im Nacken. Bei Schulterschmerzen setzen wir auch Hochtontherapie ein.</p>
+                </div><div class="ruecken">
+                    <h3>Rücken</h3>
+                    <p id="antwort-ruecken">Bei Rückenschmerzen bieten wir Hochtontherapie an. Sie dauert 30 bis 60 Minuten.</p>
+                </div><div class="knie">
+                    <h3>Knie &amp; Gelenke</h3>
+                    <p id="antwort-knie">Bei Kniearthrose setzen wir Hochtontherapie ein. Bei überbeweglichen Gelenken bieten wir Manuelle Therapie an.</p>
+                </div><div class="schwellung">
+                    <h3>Schwellungen</h3>
+                    <p id="antwort-schwellung">Bei Schwellungen, etwa nach einer Verstauchung, nutzen wir spezielle Griffe der manuellen Lymphdrainage.</p>
+                </div><div class="fuss">
+                    <h3>Füße</h3>
+                    <p id="antwort-fuss">Wir bieten Fußreflexzonentherapie an. Dafür gibt es auch Gutscheine.</p>
+                </div>
+        </div>
+    </div>
+    <h2 class="container all">Alle Therapien</h2>
+    <div class="container list">
         <details name="therapie">
                     <summary><h3>Schmerztherapie</h3><span>Hochtontherapie - eine Weiterentwicklung der Elektro- und Reizstromtherapie, die ergänzend zur Physiotherapie eingesetzt werden kann.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5L10 13l5.5-5.5"/></svg></summary>
                     <div class="answer" id="svc-schmerztherapie">
@@ -263,7 +300,7 @@
                         <p>Hausbesuche können von Ihrem Arzt in bestimmten Fällen verordnet werden. Wir sprechen unsere Behandlungstermine gerne mit Ihnen persönlich, Ihrem Pflegedienst oder Ihrer Betreuungsperson ab.</p>
                     </div>
                 </details>
-    </div>
+</div>
 </section>
 <section class="courses" id="kurse">
     <picture>

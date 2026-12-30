@@ -18,14 +18,13 @@ test('business listing names address, contact and offers', () => {
   assert.deepEqual(localBusiness({
     name: 'N', image: 'i', url: 'u', telephone: 't', email: 'e',
     street: 's', locality: 'l', postalCode: 'p', offers: ['A'],
-    latitude: 1, longitude: 2, days: ['Monday'], opens: '01:00', closes: '02:00',
+    latitude: 1, longitude: 2,
   }), {
     '@context': 'https://schema.org',
     '@type': 'Physiotherapy',
     name: 'N', image: 'i', url: 'u', telephone: 't', email: 'e',
     address: { '@type': 'PostalAddress', streetAddress: 's', addressLocality: 'l', postalCode: 'p', addressCountry: 'DE' },
     geo: { '@type': 'GeoCoordinates', latitude: 1, longitude: 2 },
-    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday'], opens: '01:00', closes: '02:00' },
     priceRange: '$$',
     sameAs: [],
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Therapieangebote', itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'A' } }] },
