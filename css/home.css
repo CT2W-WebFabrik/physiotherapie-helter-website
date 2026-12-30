@@ -77,8 +77,8 @@ body { timeline-scope: --hero; }
 /* Points sit in percent of the drawing, 760 by 640. */
 .figure { container-type: inline-size; position: relative; grid-area: 1 / 2 / 3; align-self: center; }
 .figure img { width: 100%; }
-.figure label { position: absolute; top: var(--y); left: var(--x); display: flex; align-items: center; min-height: 3rem; translate: -1.5rem -50%; font-size: clamp(1.125rem, 3cqi, 1.7rem); font-weight: 600; line-height: 1.05; white-space: nowrap; cursor: pointer; }
-.figure :is(.kopf, .ruecken) { left: auto; right: calc(100% - var(--x)); translate: 1.5rem -50%; flex-direction: row-reverse; }
+.figure label { position: absolute; top: var(--y); left: var(--x); display: flex; align-items: center; min-height: 3rem; translate: -22px -50%; font-size: clamp(1.125rem, 3cqi, 1.7rem); font-weight: 600; line-height: 1.05; white-space: nowrap; cursor: pointer; }
+.figure :is(.kopf, .ruecken) { left: auto; right: calc(100% - var(--x)); translate: 22px -50%; flex-direction: row-reverse; }
 .figure .kopf { --x: 51%; --y: 16%; --line: 20cqi; }
 .figure .nacken { --x: 49%; --y: 31%; --line: 9cqi; }
 .figure .ruecken { --x: 44%; --y: 43%; --line: 16cqi; }
@@ -88,13 +88,16 @@ body { timeline-scope: --hero; }
 .figure label::before { content: ""; order: 1; flex: none; width: var(--line); height: 1px; margin-inline: 0 .4em; background: currentColor; }
 .figure :is(.kopf, .ruecken)::before { margin-inline: .4em 0; }
 .figure span { order: 2; }
-.figure input { appearance: none; z-index: 1; display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; margin: 0; border-radius: 50%; cursor: pointer; }
+.figure input { appearance: none; z-index: 1; display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: 0; border-radius: 50%; cursor: pointer; }
 .figure input::after { content: ""; width: 1.4rem; height: 1.4rem; border: 4px solid #fff; border-radius: 50%; background: #0b3a42; box-shadow: 0 0 0 1.5px #0b3a42; }
 .figure label:is(:hover, :has(:checked)) { color: var(--wine); }
 .figure input:checked::after, .figure label:hover input::after { background: #a30f33; box-shadow: 0 0 0 2px #a30f33, 0 0 0 10px #a30f3326; }
 .figure input:focus-visible { outline: none; }
 .figure label:has(:focus-visible) span { outline: 3px solid var(--text); outline-offset: 4px; }
 @container (width < 34rem) {
+    .figure .kopf { --y: 13.5%; }
+    .figure .nacken { --y: 28.5%; }
+    .figure .ruecken { --x: 43%; --y: 44.5%; }
     .figure .nacken { --line: 7cqi; white-space: normal; }
     .figure .nacken span { max-width: 6em; }
     .figure .knie { --line: 0cqi; white-space: normal; }
@@ -106,7 +109,9 @@ body { timeline-scope: --hero; }
 @container (width < 21rem) {
     .figure label { font-size: 1rem; overflow-wrap: normal; }
     .figure input::after { width: 1.1rem; height: 1.1rem; border-width: 3px; }
-    .figure .nacken { --y: 28%; --line: 3cqi; }
+    .figure .kopf { --y: 11%; }
+    .figure .nacken { --y: 29.8%; --line: 3cqi; }
+    .figure .ruecken { --y: 48.4%; }
     .figure .knie { --y: 54%; }
     .figure .schwellung { --x: 9%; --y: 86%; }
     .figure .schwellung span { margin-left: -.5rem; }
@@ -165,7 +170,8 @@ address { margin-top: 1rem; font-style: normal; }
 .attribution a { display: inline-block; padding-block: .6rem; color: inherit; }
 
 @media (width < 60rem) {
-    .number { font-size: clamp(2.5rem, 13.4vw, 6rem); }
+    .number { font-size: min(13.4vw, 6rem); }
+    .contact .container > * { min-width: 0; }
     .promise .container, .courses .container, .vouchers, .faq .container, .contact .container { grid-template-columns: 1fr; }
     .sheet { margin-bottom: calc(-1 * var(--space) - 18vw); }
     .promise > picture img, .faq > picture img, .courses > picture img { aspect-ratio: 1.6; }
@@ -187,6 +193,11 @@ address { margin-top: 1rem; font-style: normal; }
     .meadow { width: 250vw; margin: -3vw 0 0 calc(50vw - .453 * 250vw); }
     .team .container { grid-template-columns: 1fr; gap: 0; }
     .team .container > div { order: -1; padding-bottom: 2rem; }
+}
+/* Doubled font size on a phone. */
+@media (width < 16rem) {
+    .figure label { font-size: 7cqi; }
+    .map .secondary { position: static; margin-top: .5rem; }
 }
 @media (forced-colors: active) {
     .bands { display: none; }

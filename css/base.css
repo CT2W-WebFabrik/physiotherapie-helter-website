@@ -103,6 +103,7 @@ a:hover { text-decoration-thickness: 2px; }
     .call .small { display: inline; }
 }
 @media (width < 28rem) { .bar .container { gap: 0; } .bar a { padding-inline: .5rem; } .bar .call { margin-left: .3rem; padding-inline: .9rem; } }
+@media (width < 16rem) { .bar .container { flex-wrap: wrap; } .bar .call { flex: 1 0 100%; justify-content: center; margin: 0 0 .3rem; } .bar.start { position: relative; } .primary { padding-inline: .8rem; flex-wrap: wrap; } }
 @media (width < 23rem) { .bar .brand + a { display: none; } }
 
 .footer { background: var(--deep); color: #e9f6f7; }
