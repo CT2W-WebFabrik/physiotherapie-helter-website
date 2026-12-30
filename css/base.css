@@ -21,7 +21,7 @@
     --glass: rgb(255 255 255 / .52);
     --paper: rgb(255 255 255 / .91);
     --margin: clamp(16px, 4vw, 88px);
-    --width: 106rem;
+    --width: 108rem;
     --gap: clamp(1rem, 1.5vw, 1.75rem);
     --in: clamp(18px, 2vw, 2rem);
     --r: .875rem;
@@ -68,6 +68,7 @@ body {
     font: 400 var(--body)/1.55 var(--font);
     font-variant-numeric: tabular-nums;
     isolation: isolate;
+    container-type: inline-size;
     overflow-wrap: anywhere;
 }
 body::before {
@@ -152,12 +153,16 @@ a:hover { text-decoration-thickness: 2px; }
 .navbar .call svg { color: var(--accent); }
 .navbar a:hover { background-color: var(--fill); color: var(--accent); }
 .navbar .mobile { display: none; }
-@media (max-width: 1230px) {
+/* Size the navigation against the available space at the reader's font size. */
+@container (width <= 76.875rem) {
     .destinations a { flex-direction: column; gap: 3px; justify-content: center; }
     .navbar .brand span { max-width: 9em; }
 }
-@media (min-width: 820px) and (max-width: 979px) {
+@container (width < 61.25rem) {
     .navbar .wide { display: none; }
+}
+@container (width < 47rem) {
+    .navbar .call { display: none; }
 }
 @media (max-width: 819px) {
     :root { scroll-padding-block: 16px calc(100px + env(safe-area-inset-bottom)); }
@@ -185,6 +190,11 @@ a:hover { text-decoration-thickness: 2px; }
         gap: 4px;
     }
 }
+@container (width < 20rem) {
+    .destinations { display: grid; grid-template-columns: 1fr 1fr; }
+    .destinations a { flex-direction: row; }
+    footer.footer { margin-bottom: 5rem; }
+}
 .footer { margin-block: 3rem 1rem; padding: var(--in); }
 .footer-grid { display: grid; grid-template-columns: 1fr 1.3fr 1.6fr; gap: var(--gap); margin-top: 1rem; }
 .footer-grid h3 { margin-block: .6rem 1rem; }
@@ -197,6 +207,6 @@ nav + .footer-bottom { border-top: 1px solid var(--line); margin-top: var(--gap)
 
 /* Keep long copy readable when the surrounding columns grow. */
 @media (min-width: 100rem) {
-    :root { --measure: 34em; }
+    :root { --measure: 33em; }
     main p, main li, .footer p { max-width: var(--measure); }
 }
