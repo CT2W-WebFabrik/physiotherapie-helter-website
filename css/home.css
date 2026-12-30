@@ -125,7 +125,7 @@ details summary h3 { display: flex; align-items: center; justify-content: space-
     .welcome .primary i { width: 2.4rem; }
 }
 
-/* The start names the practice once, large. The bar takes the name over when that has left the view. */
+/* The start shows name and phone number once, large. The bar takes both over when the name has left the view. */
 .hero .name { display: flex; align-items: center; gap: clamp(.85rem, 1.6vw, 1.75rem); max-width: none; hyphens: manual; }
 .hero .name img { flex: none; margin: 0; width: auto; height: clamp(4.25rem, 7.2vw, 8rem); padding: .3rem .4rem; border-radius: var(--r); background: white; transform: none; }
 .name small { display: block; margin-top: .3em; color: var(--accent); font-size: .5em; font-weight: 600; letter-spacing: -.02em; }
@@ -133,11 +133,10 @@ details summary h3 { display: flex; align-items: center; justify-content: space-
 @media (min-width: 820px) {
     body { timeline-scope: --name; }
     .hero .name { view-timeline: --name block; }
-    .navbar.start { justify-content: flex-start; }
-    .navbar.start .call { margin-left: auto; }
+    .navbar.start .destinations { margin-inline: auto; }
     @supports not (animation-timeline: view()) { .navbar.start .brand span { display: none; } }
     @supports (animation-timeline: view()) {
-        .navbar.start .brand { overflow: hidden; white-space: nowrap; min-width: 0; animation: take-over linear both; animation-timeline: --name; animation-range: exit 40% exit 100%; }
+        .navbar.start :is(.brand, .call) { overflow: hidden; white-space: nowrap; min-width: 0; animation: take-over linear both; animation-timeline: --name; animation-range: exit 40% exit 100%; }
     }
 }
-@keyframes take-over { from { max-width: 0; opacity: 0; visibility: hidden; } to { max-width: 20rem; opacity: 1; visibility: visible; } }
+@keyframes take-over { from { max-width: 0; padding-inline: 0; opacity: 0; visibility: hidden; } to { max-width: 20rem; opacity: 1; visibility: visible; } }
