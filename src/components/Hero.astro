@@ -2,10 +2,14 @@
 import PracticePhoto from './PracticePhoto.astro';
 import QuickActions from './QuickActions.astro';
 import { treatmentRoom } from '../content/gallery.ts';
+import { address, practice } from '../content/practice.ts';
 ---
 <section class="hero container panel" id="hero">
     <div class="welcome">
-        <h1>Physiotherapie in Mosbach</h1>
+        <h1 class="name">
+            <img src="images/logo.svg" alt="" width="70" height="82">
+            <span>{practice.name} <small>in {address.locality}</small></span>
+        </h1>
         <QuickActions />
     </div>
     <PracticePhoto photo={treatmentRoom} featured />

@@ -1,10 +1,10 @@
 ---
 import { phone, practice, routeUrl } from '../content/practice.ts';
 import Symbol from './Symbol.astro';
-interface Props { home?: string }
-const { home = '' } = Astro.props;
+interface Props { home?: string; start?: boolean }
+const { home = '', start = false } = Astro.props;
 ---
-<nav class="navbar container panel" aria-label="Hauptnavigation">
+<nav class:list={["navbar container panel", { start }]} aria-label="Hauptnavigation">
     <a class="brand" href={home + '#hero'} aria-label={practice.name + ' – Startseite'}>
         <img src="images/logo.svg" alt="" width="38" height="38">
         <span>{practice.name}</span>
