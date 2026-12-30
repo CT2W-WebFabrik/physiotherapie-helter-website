@@ -82,28 +82,8 @@
 
 .promise { background: var(--turquoise); }
 .promise .container { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--gap); padding-block: var(--space); }
-.promise p { max-width: 21em; margin-top: 1em; font-size: var(--large); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
-.promise h2 + p { margin-top: 1.4em; }
-/* The sheet hangs over the couch in the photo below. It stays white at night, as linen does. */
-.sheet {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: clamp(2.5rem, 7vw, 8rem);
-    align-self: end;
-    margin-bottom: calc(-1 * var(--space) - 7vw);
-    padding: calc(var(--gap) + 2.6rem) var(--gap) var(--gap);
-    background:
-        linear-gradient(#0000 2.5rem, #14272b30 2.5rem calc(2.5rem + 1px), #0000 0),
-        linear-gradient(100deg, #0000 60%, #0b3a420a 72%, #0000 80%, #0b3a4210),
-        var(--linen, #fdfefd);
-    box-shadow: 0 2.5rem 4rem -2rem #06262c73, 0 2px 6px #06262c1f;
-    color: #14272b;
-}
-.sheet p:first-child { margin-top: 0; }
-.promise .name { width: fit-content; padding: 0 .15em .12em 0; border-bottom: 2px dashed #a30f33; color: #a30f33; font-size: clamp(2.6rem, 5vw, 5.4rem); line-height: 1; }
+.promise li { padding-block: 1.1rem; border-top: 1px solid rgb(from var(--text) r g b / .35); font-size: var(--large); line-height: 1.15; letter-spacing: -.015em; text-wrap: pretty; }
+.promise li:first-child { padding-top: 0; border: 0; }
 .promise img, .faq > picture img, .courses > picture img { width: 100%; object-fit: cover; }
 .promise > picture img { aspect-ratio: 2.4; }
 
@@ -223,7 +203,6 @@ address { margin-top: 1rem; font-style: normal; }
     .number { font-size: min(13.4vw, 6rem); }
     .contact .container > * { min-width: 0; }
     .promise .container, .courses .container, .vouchers, .faq .container, .contact .container { grid-template-columns: 1fr; }
-    .sheet { margin-bottom: calc(-1 * var(--space) - 18vw); }
     .promise > picture img, .faq > picture img, .courses > picture img { aspect-ratio: 1.6; }
 }
 @media (width < 820px) {
@@ -248,7 +227,6 @@ address { margin-top: 1rem; font-style: normal; }
     .figure input::after { display: none; }
 }
 @media (prefers-color-scheme: dark) {
-    .sheet { --linen: #dbe6e7; }
     .team { background: linear-gradient(100deg, #2f7682, #17535e 60%, #10292e); }
     .promise img, .faq img, .courses img, .vouchers img, .map img { filter: brightness(.82); }
 }
