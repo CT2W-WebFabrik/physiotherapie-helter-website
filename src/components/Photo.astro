@@ -1,9 +1,9 @@
 ---
-interface Props { file: string; alt: string; widths: number[]; height: number; sizes?: string; first?: boolean }
-const { file, alt, widths, height, sizes = '100vw', first } = Astro.props;
+interface Props { file: string; alt: string; widths: number[]; height: number; sizes?: string; first?: boolean; night?: string }
+const { file, alt, widths, height, sizes = '100vw', first, night } = Astro.props;
 const width = widths.at(-1)!;
 ---
-<picture>
+<picture>{night && <source media="(prefers-color-scheme: dark)" srcset={widths.map(size => `images/neu/${night}-${size}.webp ${size}w`).join(', ')} sizes={sizes} type="image/webp">}
     <source srcset={widths.map(size => `images/neu/${file}-${size}.webp ${size}w`).join(', ')} sizes={sizes} type="image/webp">
     <img src={`images/neu/${file}-${width}.jpg`} alt={alt} width={width} height={height}
         loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} decoding="async">

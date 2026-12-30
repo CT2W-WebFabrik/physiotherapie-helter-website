@@ -1,19 +1,19 @@
 export const vouchers = [
     {
         "name": "Anti-Stress-Massage",
-        "text": "Entspannung für Körper und Geist. Lösen Sie innere Spannungen und laden Sie neue Energie auf."
+        "text": "Eine Massage zum Entspannen."
     },
     {
         "name": "Breuß-Massage",
-        "text": "Sanfte Massage nach Rudolf Breuß, speziell für Menschen mit Rückenproblemen."
+        "text": "Sanfte Massage nach Rudolf Breuß, speziell für Menschen mit Rückenbeschwerden."
     },
     {
         "name": "Fußreflexzonen",
-        "text": "Reflexzonentherapie am Fuß - die Füße stehen in Wechselbeziehung zum ganzen Körper."
+        "text": "Reflexzonentherapie am Fuß."
     },
     {
         "name": "Klassische Massage",
-        "text": "Lockert Verspannungen, fördert Durchblutung und hat positiven Einfluss auf Kreislauf und Psyche."
+        "text": "Die klassische Massage bei verspannten Muskeln."
     },
     {
         "name": "Tibethaija-Massage",

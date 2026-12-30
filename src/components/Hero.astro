@@ -21,15 +21,16 @@ const right = ribbon([[483, 93], [530, -40], [640, -110], [690, -420]], 43, .4);
     </div>
     <!-- The bands continue the ones the man in the middle holds: same straight lines, in the coordinates of the photo. -->
     <div class="meadow">
-        <Photo file="wiese" widths={[960, 1920]} height={680} sizes="(max-width: 819px) 250vw, 100vw" alt="Kursgruppe auf einer Wiese, alle spannen ein Übungsband zu einem Kreuz" first />
+        <Photo file="wiese" night="wiese-ohne-himmel" widths={[960, 1920]} height={680} sizes="(max-width: 819px) 250vw, 100vw" alt="Kursgruppe auf einer Wiese, alle spannen ein Übungsband zu einem Kreuz" first />
         <svg class="bands" viewBox="0 0 960 340" aria-hidden="true">
             <defs>
                 <linearGradient id="front" x1="0" x2="1" y2=".4"><stop offset="0" class="mid" /><stop offset=".45" class="light" /><stop offset="1" class="mid" /></linearGradient>
+                <linearGradient id="fist" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="96" y2="30"><stop offset="0" class="his" /><stop offset="1" class="his" stop-opacity="0" /></linearGradient>
                 <linearGradient id="back" x1="0" x2="1" y1="1" y2="0"><stop offset="0" class="dark" /><stop offset="1" class="mid" /></linearGradient>
             </defs>
             <g class="up">
-                <path fill="url(#front)" d={left.front} /><path fill="url(#back)" d={left.back} />
-                <path fill="url(#front)" d={right.front} /><path fill="url(#back)" d={right.back} />
+                <path fill="url(#front)" d={left.front} /><path fill="url(#back)" d={left.back} /><path fill="url(#fist)" d={left.front} />
+                <path fill="url(#front)" d={right.front} /><path fill="url(#back)" d={right.back} /><path fill="url(#fist)" d={right.front} />
             </g>
             <g class="down">
                 <path d="M388 256 394 260Q372 304 352 341H296Q350 306 388 256Z" />
