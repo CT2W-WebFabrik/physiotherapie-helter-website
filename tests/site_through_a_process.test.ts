@@ -56,3 +56,32 @@ test('nested missing paths load the preview from the host root', async () => {
   assert.equal(new URL('css/base.css', base).pathname, '/css/base.css');
   assert.equal(new URL('./', base).pathname, '/');
 });
+
+test('the footer lists every section of the main menu', async () => {
+  const html = await read('index.html');
+  const links = (from: string) => [...html.slice(html.indexOf(from)).split('</ul>')[0].matchAll(/href="(#[^"]+)">([^<]+)/g)].map(([, href, name]) => [href, name]);
+  assert.equal(links('id="navigation"').length, 8);
+  assert.deepEqual(links('<footer'), links('id="navigation"'));
+});
+
+test('contact number and footer links stay below the headings on large screens', async () => {
+  const largest = (css: string, rule: RegExp) => Math.max(...[...(css.match(rule)?.[1] ?? '').matchAll(/([\d.]+)rem/g)].map(([, size]) => Number(size)));
+  const base = await read('css/base.css');
+  const huge = largest(base, /--huge: ([^;]+);/);
+  const large = largest(base, /--large: ([^;]+);/);
+  assert.ok(largest(await read('css/home.css'), /^\.number \{[^}]*font-size: ([^;]+);/m) < huge);
+  assert.ok(largest(base, /^\.footer \.big \{[^}]*font-size: ([^;]+);/m) < large);
+});
+
+test('the header ends with the phone number and then the menu as a named icon', async () => {
+  for (const name of pages) {
+    const bar = (await read(name)).split('<nav class="bar"')[1].split('<div id="navigation"')[0];
+    const [, button] = bar.split('class="call"')[1].match(/<button([^>]*)>\s*<svg.*<\/svg>\s*<\/button>\s*<\/div>/) ?? [];
+    assert.match(button ?? '', /aria-label="Menü"/, name);
+  }
+});
+
+test('the site stays light on devices set to dark', async () => {
+  for (const path of [...textFiles, 'images/bewegung.svg', 'images/logo.svg']) assert.equal((await read(path)).includes('prefers-color-scheme'), false, path);
+  assert.match(await read('css/base.css'), /^:root \{[^}]*color-scheme: only light;/m);
+});

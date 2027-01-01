@@ -8,10 +8,6 @@
     </linearGradient>
   </defs>
   <style>
-    @media (prefers-color-scheme: dark) {
-      path[fill="#143F4D"] { fill: #408599 }
-      .ribbon { fill: #F47991 }
-    }
     @media (max-width: 685px) {
       .orbit { display: none }
     }

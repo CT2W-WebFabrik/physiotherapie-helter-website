@@ -1,28 +1,18 @@
 ---
 import { address, mail, phone, practice, routeUrl } from '../content/practice.ts';
+import { sections } from '../content/sections.ts';
 import Symbol from './Symbol.astro';
 interface Props { home?: string; start?: boolean }
 const { home = '' } = Astro.props;
-const sections = [
-    ['hero', 'Start'],
-    ['about', 'Praxis'],
-    ['therapien', 'Therapien'],
-    ['kurse', 'Kurse'],
-    ['team', 'Team'],
-    ['gutscheine', 'Gutscheine'],
-    ['faq', 'Fragen'],
-    ['kontakt', 'Kontakt'],
-];
 ---
 <nav class="bar" aria-label="Hauptnavigation">
     <div class="container">
         <a class="brand" href={home + '#hero'} aria-label={practice.name + ' – Startseite'}><img src="images/logo.svg" alt="" width="70" height="82"></a>
         {sections.slice(1).map(([id, name]) => <a class={`direct to-${id}`} href={`${home}#${id}`}>{name}</a>)}
-        <button type="button" class="menu" popovertarget="navigation">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20" /></svg>
-            Menü
-        </button>
         <a class="call" href={phone.href} aria-label={`Anrufen: ${phone.display}`}><Symbol name="phone" /><span>{phone.display.replace('\u00a0', ' ')}</span></a>
+        <button type="button" class="menu" popovertarget="navigation" aria-label="Menü">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20" /></svg>
+        </button>
     </div>
     <div id="navigation" popover="auto">
         <div class="menu-heading">

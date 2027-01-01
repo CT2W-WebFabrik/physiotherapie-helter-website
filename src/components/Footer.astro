@@ -1,11 +1,11 @@
 ---
 import { practice } from '../content/practice.ts';
+import { sections } from '../content/sections.ts';
 import { therapies } from '../content/therapies.ts';
-const sections = [['#hero', 'Start'], ['#therapien', 'Therapien'], ['#kurse', 'Kurse'], ['#team', 'Team'], ['#gutscheine', 'Gutscheine'], ['#faq', 'Fragen'], ['#kontakt', 'Kontakt']];
 ---
 <footer class="footer">
-    <nav class="container" id="menue" aria-label="Alle Abschnitte">
-        <ul class="big">{sections.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+    <nav class="container" aria-label="Alle Abschnitte">
+        <ul class="big">{sections.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}</ul>
         <ul>{therapies.map(({ id, name }) => <li><a href={`#svc-${id}`}>{name}</a></li>)}</ul>
     </nav>
     <div class="container legal">
