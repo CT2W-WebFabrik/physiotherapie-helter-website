@@ -2,37 +2,59 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<base href="/physiotherapie-helter-website/">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seite nicht gefunden | Physiotherapie Helter Mosbach</title>
-<meta name="robots" content="noindex">
-
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/legal.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="container">
-            <a href="./"><img src="images/logo.svg" alt="" width="36" height="42"> Physiotherapie Helter</a>
-        </div>
-    </nav>
 
-    <main class="content error">
+    <nav class="bar" aria-label="Hauptnavigation">
+    <div class="container">
+        <a class="brand" href="./#hero" aria-label="Physiotherapie Helter – Startseite"><img src="images/logo.svg" alt="" width="70" height="82"></a>
+        <a class="direct to-about" href="./#about">Praxis</a><a class="direct to-therapien" href="./#therapien">Therapien</a><a class="direct to-kurse" href="./#kurse">Kurse</a><a class="direct to-team" href="./#team">Team</a><a class="direct to-gutscheine" href="./#gutscheine">Gutscheine</a><a class="direct to-faq" href="./#faq">Fragen</a><a class="direct to-kontakt" href="./#kontakt">Kontakt</a>
+        <button type="button" class="menu" popovertarget="navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"></path></svg>
+            Menü
+        </button>
+        <a class="call" href="tel:+4962619397257" aria-label="Anrufen: 06261 9397257"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3h3l1.3 3.6-1.7 1.3c.8 2 2.1 3.3 4.1 4.1l1.3-1.7L16 11.6v3.1c0 1-.8 1.8-1.8 1.7C8 16 3.5 11.2 2.9 4.9 2.8 3.8 3.5 3 4.5 3z"/></svg><span>06261 9397257</span></a>
+    </div>
+    <div id="navigation" popover="auto">
+        <div class="menu-heading">
+            <strong>Menü</strong>
+            <button type="button" popovertarget="navigation" popovertargetaction="hide">
+                Schließen
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"></path></svg>
+            </button>
+        </div>
+        <ul>
+            <li><a href="./#hero">Start<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="./#about">Praxis<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="./#therapien">Therapien<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="./#kurse">Kurse<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="./#team">Team<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="./#gutscheine">Gutscheine<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="./#faq">Fragen<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></li><li><a href="./#kontakt">Kontakt<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a></li>
+        </ul>
+        <div class="menu-contact">
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Knopfweg+1%2F1%2C+74821+Mosbach" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Knopfweg 1/1, 74821 Mosbach</span></a>
+            <a href="mailto:info@physiotherapie-helter.de"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v10q0 2-2 2H5q-2 0-2-2V7q0-2 2-2zM4 7l8 6 8-6"/></svg><span>info@physiotherapie-helter.de</span></a>
+        </div>
+    </div>
+</nav>
+<script src="js/menu.js" defer></script>
+
+    <main id="main" class="content error">
         <div class="container">
             <h1>Seite nicht gefunden</h1>
             <p>Die aufgerufene Seite gibt es leider nicht (mehr). Vielleicht finden Sie auf der Startseite, was Sie suchen, oder Sie rufen uns an: <a href="tel:+4962619397257">06261 9397257</a>.</p>
-            <a class="btn" href="./">Zur Startseite</a>
+            <a href="./" class="primary"><span>Zur Startseite</span><i aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></i></a>
         </div>
     </main>
 
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Physiotherapie Helter | <a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a></p>
+        <div class="container legal">
+            <p>&copy; 2026 Physiotherapie Helter</p><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
         </div>
     </footer>
 </body>

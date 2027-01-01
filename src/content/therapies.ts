@@ -16,7 +16,7 @@ export const therapies = [
     {
         "id": "manuelle-therapie",
         "name": "Manuelle Therapie",
-        "summary": "Spezielle Form der Physiotherapie zur Beseitigung von Bewegungseinschränkungen und Blockaden.",
+        "summary": "Spezielle Form der Physiotherapie bei Bewegungseinschränkungen und Blockaden.",
         "offerName": "Manuelle Therapie",
         "footerName": "Manuelle Therapie"
     },

@@ -1,26 +1,19 @@
 ---
 import { mail, phone } from '../content/practice.ts';
 import { vouchers } from '../content/vouchers.ts';
+import Photo from './Photo.astro';
+import Symbol from './Symbol.astro';
 ---
-    <section class="section" id="gutscheine">
-        <div class="container">
-            <div class="text-center">
-                <span class="section-label fade-in">Geschenkidee</span>
-                <h2 class="section-title fade-in">Gutscheine verschenken</h2>
-                <p class="section-subtitle fade-in">Schenken Sie Gesundheit und Wohlbefinden - mit unseren individuellen Gutscheinen.</p>
-            </div>
-            <div class="voucher-grid">
-                {vouchers.map(({ name, text, icon }) => <><div class="voucher-card fade-in">
-                    <div class="voucher-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><Fragment set:html={icon} /></svg>
-                    </div>
-                    <h3>{name}</h3>
-                    <p>{text}</p>
-                </div>{'\n'}</>)}
-            </div>
-            <div class="cta-row fade-in">
-                <a href={phone.href} class="btn btn-primary">Gutschein anfragen</a>
-                <a href={`${mail.href}?subject=Gutschein`} class="btn btn-outline">Per E-Mail anfragen</a>
-            </div>
+<section class="container vouchers" id="gutscheine">
+    <div>
+        <h2>Gutscheine verschenken</h2>
+        <Photo file="gutschein" widths={[960, 1440]} height={626} sizes="(max-width: 819px) 92vw, 50vw" alt="Gutschein der Praxis mit Schleife vor gepunkteten Geschenktüten" />
+        <div class="actions">
+            <a class="secondary" href={phone.href}><Symbol name="phone" />Gutschein anfragen</a>
+            <a class="secondary" href={`${mail.href}?subject=Gutschein`}><Symbol name="mail" />Per E-Mail anfragen</a>
         </div>
-    </section>
+    </div>
+    <dl>
+        {vouchers.map(({ name, text }) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+    </dl>
+</section>

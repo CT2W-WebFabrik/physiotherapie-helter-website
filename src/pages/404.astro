@@ -1,13 +1,15 @@
 ---
+import { basePath } from '../content/site.ts';
+import Action from '../components/Action.astro';
 import LegalPage from '../layouts/LegalPage.astro';
 import { phone } from '../content/practice.ts';
 ---
-<LegalPage title="Seite nicht gefunden" home="./" footerLinks={[['impressum.html', 'Impressum'], ['datenschutz.html', 'Datenschutz']]} base="/physiotherapie-helter-website/">
-    <main class="content error">
+<LegalPage title="Seite nicht gefunden" home="./" footerLinks={[['impressum.html', 'Impressum'], ['datenschutz.html', 'Datenschutz']]} base={basePath}>
+    <main id="main" class="content error">
         <div class="container">
             <h1>Seite nicht gefunden</h1>
             <p>Die aufgerufene Seite gibt es leider nicht (mehr). Vielleicht finden Sie auf der Startseite, was Sie suchen, oder Sie rufen uns an: <a href={phone.href}>{phone.display}</a>.</p>
-            <a class="btn" href="./">Zur Startseite</a>
+            <Action href="./">Zur Startseite</Action>
         </div>
     </main>
 </LegalPage>

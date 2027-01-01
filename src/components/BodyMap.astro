@@ -1,0 +1,35 @@
+---
+import Therapies from './Therapies.astro';
+const places = [
+    { id: 'kopf', label: 'Kopf', text: 'Bei Migräne ergänzen wir die ärztliche Behandlung mit Übungen und Entspannungstechniken für den Alltag.' },
+    { id: 'nacken', label: 'Nacken & Schulter', text: 'Bei Migräne behandeln wir Verspannungen im Nacken. Bei Schulterschmerzen setzen wir auch Hochtontherapie ein.' },
+    { id: 'ruecken', label: 'Rücken', text: 'Bei Rückenschmerzen bieten wir Hochtontherapie an. Sie dauert 30 bis 60 Minuten.' },
+    { id: 'knie', label: 'Knie & Gelenke', text: 'Bei Kniearthrose setzen wir Hochtontherapie ein. Bei überbeweglichen Gelenken bieten wir Manuelle Therapie an.' },
+    { id: 'schwellung', label: 'Schwellungen', text: 'Bei Schwellungen, etwa nach einer Verstauchung, nutzen wir spezielle Griffe der manuellen Lymphdrainage.' },
+    { id: 'fuss', label: 'Füße', text: 'Wir bieten Fußreflexzonentherapie an. Dafür gibt es auch Gutscheine.' },
+];
+---
+<section class="therapies" id="therapien">
+    <div class="container finder">
+        <h2 id="frage">Wo tut es weh?</h2>
+        <div role="radiogroup" aria-labelledby="frage" class="figure">
+            <img src="images/bewegung.svg" width="760" height="640" alt="" loading="lazy">
+            {places.map(({ id, label }) => (
+                <label class={id}>
+                    <input type="radio" name="stelle" value={id} checked={id === 'ruecken'} aria-describedby={`antwort-${id}`}>
+                    <span>{label}</span>
+                </label>
+            ))}
+        </div>
+        <div class="answers" aria-live="polite">
+            {places.map(({ id, label, text }) => (
+                <div class={id}>
+                    <h3>{label}</h3>
+                    <p id={`antwort-${id}`}>{text}</p>
+                </div>
+            ))}
+        </div>
+    </div>
+    <h2 class="container all">Alle Therapien</h2>
+    <Therapies />
+</section>

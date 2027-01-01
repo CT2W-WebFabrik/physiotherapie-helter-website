@@ -34,21 +34,17 @@ export interface Business {
   postalCode: string;
   latitude: number;
   longitude: number;
-  days: string[];
-  opens: string;
-  closes: string;
   offers: string[];
 }
 
 export function localBusiness(business: Business) {
-  const { name, image, url, telephone, email, street, locality, postalCode, latitude, longitude, days, opens, closes, offers } = business;
+  const { name, image, url, telephone, email, street, locality, postalCode, latitude, longitude, offers } = business;
   return {
     '@context': 'https://schema.org',
     '@type': 'Physiotherapy',
     name, image, url, telephone, email,
     address: { '@type': 'PostalAddress', streetAddress: street, addressLocality: locality, postalCode, addressCountry: 'DE' },
     geo: { '@type': 'GeoCoordinates', latitude, longitude },
-    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: days, opens, closes },
     priceRange: '$$',
     sameAs: [],
     hasOfferCatalog: {

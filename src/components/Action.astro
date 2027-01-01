@@ -1,0 +1,5 @@
+---
+import Symbol from './Symbol.astro';
+interface Props { href: string }
+---
+<a href={Astro.props.href} class="primary"><span><slot /></span><i aria-hidden="true"><Symbol name="arrow" /></i></a>

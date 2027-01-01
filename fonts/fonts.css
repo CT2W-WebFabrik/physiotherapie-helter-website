@@ -1,21 +1,7 @@
 @font-face {
-    font-family: 'Inter';
-    font-style: normal;
+    font-family: Ysabeau;
+    font-weight: 1 1000;
     font-display: swap;
-    font-weight: 100 900;
-    src: url(inter-latin-wght-normal.woff2) format('woff2');
+    src: url(ysabeau.woff2) format('woff2');
 }
-@font-face {
-    font-family: 'Playfair Display';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 400 900;
-    src: url(playfair-display-latin-wght-normal.woff2) format('woff2');
-}
-@font-face {
-    font-family: 'Playfair Display';
-    font-style: italic;
-    font-display: swap;
-    font-weight: 400 900;
-    src: url(playfair-display-latin-wght-italic.woff2) format('woff2');
-}
+:root { --font: Ysabeau, Optima, Candara, system-ui, sans-serif; }
