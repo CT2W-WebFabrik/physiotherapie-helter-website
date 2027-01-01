@@ -14,16 +14,18 @@ if ! flock -n 9; then
   flock -w 900 9
 fi
 
-git fetch -q origin master
-sha=$(git rev-parse FETCH_HEAD)
+fetch() { git fetch -q origin +refs/heads/master:refs/remotes/origin/master; }
+fetch
+sha=$(git rev-parse refs/remotes/origin/master)
 # The list above has to belong to the files it selects.
 git diff --quiet "$sha" -- bin/deploy || { echo 'bin/deploy differs from master; update this checkout first' >&2; exit 1; }
 
-entries=$(git ls-tree -r --format='%(objectmode) %(path)' "$sha" -- "${published[@]}")
-mapfile -t files < <(cut -d' ' -f2- <<<"$entries")
-# A link would publish what it points to on this machine.
-links=$(sed -nE '/^100(644|755) /!s/^[0-9]+ /not a plain file: /p' <<<"$entries")
-[[ -z $links ]] || { echo "$links" >&2; exit 1; }
+list=$(git -c core.quotePath=true ls-tree -r --format='%(objectmode) %(path)' "$sha" -- "${published[@]}")
+# A link would publish what it points to on this machine; other characters would need encoding in the address.
+refused=$(sed -E '/^100(644|755) [A-Za-z0-9._/-]+$/d; s/^/cannot be published: /' <<<"$list")
+[[ -z $refused ]] || { echo "$refused" >&2; exit 1; }
+mapfile -t files <<<"$list"
+files=("${files[@]#* }")
 
 dir=$(mktemp -d -t helter-deploy.XXXXXX)
 trap 'rm -rf "$dir"' EXIT
@@ -49,6 +51,10 @@ done
 missing=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' "https://$host/no/such/page")
 [[ $missing == 404 ]] || { echo "a missing page answers $missing instead of 404" >&2; failed=1; }
 ((failed == 0)) || exit 1
+
+# The lock covers this machine only; another one may have published a newer master meanwhile.
+fetch
+[[ $(git rev-parse refs/remotes/origin/master) == "$sha" ]] || { echo 'master has moved on meanwhile; run bin/deploy again' >&2; exit 1; }
 
 "${upload[@]}" --delete
 echo "${#files[@]} files are live at https://$host/"

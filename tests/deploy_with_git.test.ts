@@ -43,13 +43,13 @@ phase=$(ls '${phases}' | wc -l)
 case "$1 $2" in
   's3 sync')
     [[ $4 == s3://helter.orqista.de && " $* " == *' --no-follow-symlinks '* ]]
-    [[ \${FAIL_PHASE:-} != "$phase" ]] || exit 1
+    [[ \${FAIL_PHASE:-} != "$phase" ]] || { cp "$3/404.html" '${live}'; exit 1; }
     if [[ " $* " == *' --delete '* ]]; then (cd '${live}' && find . -type f) | while read -r f; do [[ -e $3/$f ]] || rm "${live}/$f"; done; fi
     if [[ " $* " == *'--exclude *.html '* ]]; then (cd "$3" && find . -type f ! -name '*.html' -exec cp --parents {} '${live}' ';'); else cp -r "$3"/. '${live}'; fi
     cp -r '${live}' '${phases}'/$phase ;;
   'ssm get-parameter') echo DISTRIBUTION ;;
   'cloudfront create-invalidation') [[ -z \${STALE:-} ]] || echo old > '${live}/index.html'; echo INVALIDATION ;;
-  'cloudfront wait') ;;
+  'cloudfront wait') eval "\${DURING:-}" ;;
   *) exit 1 ;;
 esac
 `, true);
@@ -60,7 +60,7 @@ if [[ " $* " == *' %{http_code} '* ]]; then [[ -f $file ]] && echo 200 || echo 4
   const env = { ...process.env, PATH: `${fakes}:${process.env.PATH}`, AWS_PROFILE: '', XDG_RUNTIME_DIR: run };
   const files = (folder: string) => execFileSync('find', ['.', '-type', 'f', '-printf', '%P\n'], { cwd: folder, encoding: 'utf8' }).trim().split('\n').filter(Boolean).sort();
   return {
-    dir, live, git, commit, env, files,
+    dir, live, commit, env, files,
     lock: join(run, 'helter-deploy.lock'),
     deploy: (extra = {}) => spawnSync('bin/deploy', { cwd: dir, encoding: 'utf8', timeout: 30_000, env: { ...env, ...extra } }),
     phases: () => readdirSync(phases).sort().map((phase) => files(join(phases, phase))),
@@ -81,11 +81,12 @@ test('a deploy publishes master: assets, then pages, and clears old files last',
   assert.match(result.stdout, /12 files are live at https:\/\/helter\.orqista\.de\/\n$/);
 });
 
-test('a failed upload of the pages keeps the old site, and the next deploy completes it', () => {
+test('an upload that breaks off deletes nothing, and the next deploy completes it', () => {
   const { live, files, deploy } = project('failed');
   write(join(live, 'index.html'), 'old page');
   write(join(live, 'css/old.css'), 'old');
   assert.equal(deploy({ FAIL_PHASE: '1' }).status, 1);
+  assert.equal(readFileSync(join(live, '404.html'), 'utf8'), 'master 404.html');
   assert.equal(readFileSync(join(live, 'index.html'), 'utf8'), 'old page');
   assert.ok(files(live).includes('css/old.css'));
   assert.equal(deploy().status, 0);
@@ -108,7 +109,16 @@ test('a symbolic link stops the deploy before anything reaches AWS', () => {
   commit({});
   const result = deploy();
   assert.equal(result.status, 1);
-  assert.equal(result.stderr, 'not a plain file: images/example.txt\n');
+  assert.equal(result.stderr, 'cannot be published: 120000 images/example.txt\n');
+  assert.deepEqual(files(live), []);
+});
+
+test('a name that needs encoding in an address stops the deploy before anything reaches AWS', () => {
+  const { live, files, commit, deploy } = project('names');
+  commit({ 'images/Übung.jpg': '', 'images/a b.jpg': '' });
+  const result = deploy();
+  assert.equal(result.status, 1);
+  assert.equal(result.stderr, 'cannot be published: 100644 images/a b.jpg\ncannot be published: 100644 "images/\\303\\234bung.jpg"\n');
   assert.deepEqual(files(live), []);
 });
 
@@ -121,19 +131,48 @@ test('a deploy script that differs from the one of master refuses to publish', (
   assert.deepEqual(files(live), []);
 });
 
-test('a second deploy waits for the first and then publishes the newest master', { timeout: 30_000 }, async () => {
-  const { dir, live, env, lock, commit } = project('overlap');
-  const first = spawn('flock', [lock, '-c', 'echo held; read -r _'], { stdio: ['pipe', 'pipe', 'inherit'] });
-  await once(first.stdout, 'data');
-  const second = spawn('bin/deploy', { cwd: dir, env, stdio: ['ignore', 'pipe', 'inherit'] });
-  const [waiting] = await once(second.stdout, 'data');
-  assert.equal(String(waiting), 'Another deploy is running, waiting up to 15 minutes for it\n');
-  commit({ 'index.html': 'newer' });
-  second.stdout.resume();
-  first.stdin.end('\n');
-  const [status] = await once(second, 'close');
-  assert.equal(status, 0);
-  assert.equal(readFileSync(join(live, 'index.html'), 'utf8'), 'newer');
+test('a deploy that master overtook says so and deletes nothing', () => {
+  const { live, files, deploy } = project('overtaken');
+  write(join(live, 'css/old.css'), 'old');
+  const result = deploy({ DURING: 'git -c user.name=t -c user.email=t@example.org commit -q --allow-empty -m newer' });
+  assert.equal(result.status, 1);
+  assert.equal(result.stderr, 'master has moved on meanwhile; run bin/deploy again\n');
+  assert.deepEqual(files(live), [...site, 'css/old.css'].sort());
+});
+
+test('a deploy that cannot ask for the newest master fails and deletes nothing', () => {
+  const { live, files, phases, deploy } = project('offline');
+  write(join(live, 'css/old.css'), 'old');
+  const result = deploy({ DURING: 'git remote set-url origin /missing' });
+  assert.equal(result.status, 128);
+  assert.equal(phases().length, 2);
+  assert.deepEqual(files(live), [...site, 'css/old.css'].sort());
+});
+
+test('a second deploy waits for the first and then publishes the newest master', async () => {
+  const { dir, live, env, files, lock, commit } = project('overlap');
+  const clone = `${dir}-clone`;
+  execFileSync('git', ['clone', '-q', dir, clone], { stdio: 'pipe' });
+  const limits = { timeout: 20_000, killSignal: 'SIGKILL' } as const;
+  const first = spawn('flock', [lock, 'cat'], { ...limits, stdio: ['pipe', 'pipe', 'inherit'] });
+  first.stdin.write('held');
+  await Promise.race([once(first.stdout, 'data'), once(first, 'close')]);
+  const second = spawn('bin/deploy', { ...limits, cwd: clone, env, stdio: ['ignore', 'pipe', 'inherit'] });
+  const closed = once(second, 'close');
+  try {
+    const [waiting] = await Promise.race([once(second.stdout, 'data'), closed]);
+    assert.equal(String(waiting), 'Another deploy is running, waiting up to 15 minutes for it\n');
+    assert.deepEqual(files(live), []);
+    commit({ 'index.html': 'newer page', 'css/newer.css': 'newer asset' });
+    second.stdout.resume();
+    first.stdin.end();
+    assert.deepEqual(await closed, [0, null]);
+    assert.deepEqual(files(live), [...site, 'css/newer.css'].sort());
+    assert.equal(readFileSync(join(live, 'index.html'), 'utf8'), 'newer page');
+  } finally {
+    first.kill('SIGKILL');
+    second.kill('SIGKILL');
+  }
 });
 
 test('every file of the repository is either published or known to stay inside', () => {
