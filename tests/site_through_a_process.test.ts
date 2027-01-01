@@ -73,6 +73,10 @@ test('contact number and footer links stay below the headings on large screens',
   assert.ok(largest(base, /^\.footer \.big \{[^}]*font-size: ([^;]+);/m) < large);
 });
 
+test('stylesheets declare no scroll-driven animation', async () => {
+  for (const path of textFiles.filter((name) => name.endsWith('.css'))) assert.doesNotMatch(await read(path), /\b(?:animation|scroll|view)-timeline/i, path);
+});
+
 test('the header ends with the phone number and then the menu as a named icon', async () => {
   for (const name of pages) {
     const bar = (await read(name)).split('<nav class="bar"')[1].split('<div id="navigation"')[0];

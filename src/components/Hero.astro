@@ -21,14 +21,8 @@ const right = ribbon([[483, 93], [565, -68], [791, 106], [1010, -26]], 32, .33);
                 <linearGradient id="fist" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="96" y2="30"><stop offset="0" class="his" /><stop offset="1" class="his" stop-opacity="0" /></linearGradient>
                 <linearGradient id="back" x1="0" x2="1" y1="0" y2=".35"><stop offset="0" class="mid" /><stop offset=".58" class="dark" /><stop offset="1" class="mid" /></linearGradient>
             </defs>
-            <g class="up">
-                <path fill="url(#front)" d={left.front} /><path fill="url(#back)" d={left.back} /><path fill="url(#fist)" d={left.front} />
-                <path fill="url(#front)" d={right.front} /><path fill="url(#back)" d={right.back} /><path fill="url(#fist)" d={right.front} />
-            </g>
-            <g class="down">
-                <path d="M388 256 394 260Q372 304 352 341H296Q350 306 388 256Z" />
-                <path d="M481 256 475 260Q497 304 517 341H573Q519 306 481 256Z" />
-            </g>
+            <path fill="url(#front)" d={left.front} /><path fill="url(#back)" d={left.back} /><path fill="url(#fist)" d={left.front} />
+            <path fill="url(#front)" d={right.front} /><path fill="url(#back)" d={right.back} /><path fill="url(#fist)" d={right.front} />
         </svg>
     </div>
 </section>

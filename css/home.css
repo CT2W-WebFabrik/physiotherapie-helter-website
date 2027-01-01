@@ -43,7 +43,6 @@
 .bands .mid { stop-color: #59bfcf; }
 .bands .dark { stop-color: #0e7189; }
 .bands .his { stop-color: #1f63b0; }
-.bands .down { display: none; fill: var(--turquoise); }
 @media (width < 67rem) {
     .reach p { flex-basis: 100%; justify-content: center; }
 }
@@ -65,15 +64,6 @@
     .reach { font-size: 1.125rem; }
     .reach svg { display: none; }
 }
-
-/* The one scroll-linked detail: from his feet the bands run down into the turquoise of the next part. */
-@media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-        .meadow { view-timeline: --meadow; view-timeline-inset: var(--bar-h) 1rem; }
-        .bands .down { display: inline; animation: run-down linear both; animation-timeline: --meadow; animation-range: exit 0% exit 20%; }
-    }
-}
-@keyframes run-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
 .promise { background: var(--turquoise); }
 .promise .container { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--gap); padding-block: var(--space); }
