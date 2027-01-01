@@ -5,3 +5,6 @@ _generate_favicon.py
 node_modules/
 .render-*/
 .astro/
+terraform/.terraform/
+*.tfstate*
+*.tfplan

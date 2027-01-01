@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Publishes the site of origin/master at https://helter.orqista.de.
+# Login: aws sso login --sso-session ct2w
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+export AWS_PROFILE=${AWS_PROFILE:-ct2w-helter}
+host=helter.orqista.de
+published=(404.html apple-touch-icon.png css datenschutz.html favicon.ico fonts images impressum.html index.html js robots.txt sitemap.xml)
+
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/helter-deploy.lock"
+if ! flock -n 9; then
+  echo 'Another deploy is running, waiting up to 15 minutes for it'
+  flock -w 900 9
+fi
+
+git fetch -q origin master
+sha=$(git rev-parse FETCH_HEAD)
+# The list above has to belong to the files it selects.
+git diff --quiet "$sha" -- bin/deploy || { echo 'bin/deploy differs from master; update this checkout first' >&2; exit 1; }
+
+entries=$(git ls-tree -r --format='%(objectmode) %(path)' "$sha" -- "${published[@]}")
+mapfile -t files < <(cut -d' ' -f2- <<<"$entries")
+# A link would publish what it points to on this machine.
+links=$(sed -nE '/^100(644|755) /!s/^[0-9]+ /not a plain file: /p' <<<"$entries")
+[[ -z $links ]] || { echo "$links" >&2; exit 1; }
+
+dir=$(mktemp -d -t helter-deploy.XXXXXX)
+trap 'rm -rf "$dir"' EXIT
+# Fresh file times make the sync upload every file, also one that changed without changing its size.
+git archive "$sha" "${published[@]}" | tar -xm -C "$dir"
+
+distribution=$(aws ssm get-parameter --name /helter/website/cloudfront-id --query Parameter.Value --output text)
+upload=(aws s3 sync "$dir" "s3://$host" --no-follow-symlinks --only-show-errors --cache-control 'public, max-age=0, must-revalidate')
+echo "Uploading ${#files[@]} files of ${sha:0:7} to $host"
+# Pages follow their assets, and old files stay until the new pages are live.
+"${upload[@]}" --exclude '*.html'
+"${upload[@]}"
+
+echo 'Waiting until every CloudFront location has the new files, usually a few minutes'
+invalidation=$(aws cloudfront create-invalidation --distribution-id "$distribution" --paths '/*' --query Invalidation.Id --output text)
+aws cloudfront wait invalidation-completed --distribution-id "$distribution" --id "$invalidation"
+
+echo 'Comparing the live site with master'
+failed=0
+for file in "${files[@]}"; do
+  curl -fsS -m 30 "https://$host/$file" | cmp -s - "$dir/$file" || { echo "differs: $file" >&2; failed=1; }
+done
+missing=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' "https://$host/no/such/page")
+[[ $missing == 404 ]] || { echo "a missing page answers $missing instead of 404" >&2; failed=1; }
+((failed == 0)) || exit 1
+
+"${upload[@]}" --delete
+echo "${#files[@]} files are live at https://$host/"

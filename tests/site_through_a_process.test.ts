@@ -65,12 +65,16 @@ test('the footer lists every section of the main menu', async () => {
 });
 
 test('contact number and footer links stay below the headings on large screens', async () => {
-  const largest = (css: string, rule: RegExp) => Math.max(...[...(css.match(rule)?.[1] ?? '').matchAll(/([\d.]+)rem/g)].map(([, size]) => Number(size)));
   const base = await read('css/base.css');
-  const huge = largest(base, /--huge: ([^;]+);/);
-  const large = largest(base, /--large: ([^;]+);/);
-  assert.ok(largest(await read('css/home.css'), /^\.number \{[^}]*font-size: ([^;]+);/m) < huge);
-  assert.ok(largest(base, /^\.footer \.big \{[^}]*font-size: ([^;]+);/m) < large);
+  // Only forms whose largest size shows without calculating; in clamp() a larger minimum wins over the maximum.
+  const form = /^(?:([\d.]+)rem|min\([\d.]+vw, ([\d.]+)rem\)|clamp\(([\d.]+)rem, [\d.]+vw, ([\d.]+)rem\))$/;
+  const largest = (css: string, rule: RegExp) => {
+    const value = css.match(rule)?.[1] ?? assert.fail(`${rule} is missing`);
+    const sizes = value.match(form) ?? assert.fail(`${value} has no readable upper limit in rem`);
+    return Math.max(...sizes.slice(1).filter(Boolean).map(Number));
+  };
+  assert.ok(largest(await read('css/home.css'), /^\.number \{[^}]*font-size: ([^;]+);/m) < largest(base, /--huge: ([^;]+);/));
+  assert.ok(largest(base, /^\.footer \.big \{[^}]*font-size: ([^;]+);/m) < largest(base, /--large: ([^;]+);/));
 });
 
 test('stylesheets declare no scroll-driven animation', async () => {
