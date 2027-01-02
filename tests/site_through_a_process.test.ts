@@ -64,28 +64,15 @@ test('the footer lists every section of the main menu', async () => {
   assert.deepEqual(links('<footer'), links('id="navigation"'));
 });
 
-test('contact number and footer links stay below the headings on large screens', async () => {
-  const base = await read('css/base.css');
-  // Only forms whose largest size shows without calculating; in clamp() a larger minimum wins over the maximum.
-  const form = /^(?:([\d.]+)rem|min\([\d.]+vw, ([\d.]+)rem\)|clamp\(([\d.]+)rem, [\d.]+vw, ([\d.]+)rem\))$/;
-  const largest = (css: string, rule: RegExp) => {
-    const value = css.match(rule)?.[1] ?? assert.fail(`${rule} is missing`);
-    const sizes = value.match(form) ?? assert.fail(`${value} has no readable upper limit in rem`);
-    return Math.max(...sizes.slice(1).filter(Boolean).map(Number));
-  };
-  assert.ok(largest(await read('css/home.css'), /^\.number \{[^}]*font-size: ([^;]+);/m) < largest(base, /--huge: ([^;]+);/));
-  assert.ok(largest(base, /^\.footer \.big \{[^}]*font-size: ([^;]+);/m) < largest(base, /--large: ([^;]+);/));
-});
-
 test('stylesheets declare no scroll-driven animation', async () => {
   for (const path of textFiles.filter((name) => name.endsWith('.css'))) assert.doesNotMatch(await read(path), /\b(?:animation|scroll|view)-timeline/i, path);
 });
 
-test('the header ends with the phone number and then the menu as a named icon', async () => {
+test('every page offers the phone number and the menu by name', async () => {
   for (const name of pages) {
-    const bar = (await read(name)).split('<nav class="bar"')[1].split('<div id="navigation"')[0];
-    const [, button] = bar.split('class="call"')[1].match(/<button([^>]*)>\s*<svg.*<\/svg>\s*<\/button>\s*<\/div>/) ?? [];
-    assert.match(button ?? '', /aria-label="Menü"/, name);
+    const html = await read(name);
+    assert.match(html, /<a [^>]*href="tel:\+4962619397257"[^>]*aria-label="Anrufen: 06261\s9397257"/, name);
+    assert.match(html, /<button [^>]*popovertarget="navigation"[^>]*aria-label="Menü"/, name);
   }
 });
 

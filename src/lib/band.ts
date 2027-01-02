@@ -1,6 +1,5 @@
 type Point = [number, number];
 
-/** A flat ribbon along a cubic curve, gathered in the fist at its start. Where it twists, its back comes to the front. */
 export function ribbon([a, b, c, d]: [Point, Point, Point, Point], width: number, twist: number): { front: string; back: string } {
   const edges = (t: number): [Point, Point] => {
     const u = 1 - t;
