@@ -1,6 +1,7 @@
 ---
 import { mail, phone } from '../content/practice.ts';
 import { vouchers } from '../content/vouchers.ts';
+import Item from './Item.astro';
 import Photo from './Photo.astro';
 import Symbol from './Symbol.astro';
 ---
@@ -13,7 +14,7 @@ import Symbol from './Symbol.astro';
             <a class="secondary" href={`${mail.href}?subject=Gutschein`}><Symbol name="mail" />Per E-Mail anfragen</a>
         </div>
     </div>
-    <dl>
-        {vouchers.map(({ name, text }) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
-    </dl>
+    <div class="list">
+        {vouchers.map(({ name, icon, text }) => <Item icon={icon} name={name}><p>{text}</p></Item>)}
+    </div>
 </section>

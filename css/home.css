@@ -66,9 +66,11 @@
 }
 
 .promise { background: var(--turquoise); }
-.promise .container { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--gap); padding-block: var(--space); }
-.promise li { padding-block: 1.1rem; border-top: 1px solid rgb(from var(--text) r g b / .35); font-size: var(--large); line-height: 1.15; letter-spacing: -.015em; text-wrap: pretty; }
-.promise li:first-child { padding-top: 0; border: 0; }
+.promise .container { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 var(--gap); padding-block: var(--space); }
+.promise .list { align-self: start; margin-top: var(--gap); border: 0; }
+.promise details { grid-column: 1; border-color: rgb(from var(--text) r g b / .35); }
+.promise summary { font-size: var(--large); line-height: 1.15; letter-spacing: -.015em; }
+.promise .answer { padding-bottom: 1.5rem; font-size: 1.4rem; }
 .promise img, .faq > picture img, .courses > picture img { width: 100%; object-fit: cover; }
 .promise > picture img { aspect-ratio: 2.4; }
 
@@ -133,40 +135,51 @@ details { border-top: 1px solid var(--line); }
 summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding-block: .85rem; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary svg { width: 2.2rem; height: 2.2rem; color: var(--accent); }
-@media (prefers-reduced-motion: no-preference) { summary svg { transition: rotate .25s; } }
+@media (prefers-reduced-motion: no-preference) { summary > svg:last-child { transition: rotate .25s; } }
 summary:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--wine); text-underline-offset: .16em; }
-[open] > summary svg { rotate: 180deg; }
+[open] > summary > svg:last-child { rotate: 180deg; }
+.item summary, .therapies summary { justify-content: flex-start; }
+.item summary > svg:last-child, .therapies summary > svg:last-child { margin-left: auto; }
+.item .answer { padding-bottom: 1.5rem; }
+.item summary > :nth-child(2), .therapies h3 { min-width: 0; hyphens: auto; }
+@media (width < 30rem) {
+    .item summary, .therapies summary { gap: .6rem; }
+    .item summary svg, .therapies summary svg { width: 1.6rem; height: 1.6rem; }
+    .item summary h3, .therapies h3 { font-size: 1.375rem; }
+}
 .therapies h3 { font-size: clamp(1.75rem, 3.1vw, 3.4rem); line-height: 1; }
-.therapies summary { display: grid; grid-template-columns: 1fr 1fr auto; gap: .3rem var(--gap); padding-block: 1.1rem; }
-.therapies summary span { color: var(--muted); line-height: 1.35; }
+.therapies summary { padding-block: 1.1rem; }
 .answer { padding-bottom: 2.5rem; }
 .answer ul { padding-left: 1.1em; list-style: disc; }
-.therapies .answer { display: grid; grid-template-columns: 1fr 1fr 2.2rem; gap: 0 var(--gap); scroll-margin-top: 9rem; }
-.therapies .answer > * { grid-column: 2; }
+.therapies .answer { max-width: 44em; padding-left: 3.2rem; scroll-margin-top: 9rem; }
+.therapies .intro { color: var(--muted); }
 .answer > * + * { margin-top: .8rem; }
 .lead { font-size: 1.6rem; line-height: 1.3; }
 
 .courses { background: var(--deep); color: #e9f6f7; }
-.courses .container { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: var(--gap); padding-block: var(--space); }
-.courses h3 + p { margin-top: 1.2rem; }
+.courses .container { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: var(--gap); align-items: start; padding-block: var(--space); }
+.courses details { border-color: rgb(255 255 255 / .25); }
+.courses summary svg { color: #9fdde5; }
+.courses :focus-visible { outline-color: #fff; }
 .words { margin-top: 1rem; color: #9fdde5; font-weight: 580; }
 
 .team { background: linear-gradient(100deg, var(--turquoise), var(--pale) 75%); }
 .team .container { display: grid; grid-template-columns: minmax(0, 5fr) 7fr; gap: var(--gap); align-items: end; }
 .team img { width: min(100%, 32rem); margin: clamp(2rem, 4vw, 4rem) auto 0; }
 .team .container > div { align-self: center; padding-block: var(--space); }
-.team .lead { margin-block: 1.6rem 2.4rem; max-width: 30em; }
-.team ul { display: flex; flex-wrap: wrap; gap: .2rem .55em; margin-top: 1rem; font-size: 1.4rem; }
-
-.team li:not(:last-child)::after { content: " ·"; }
+.team .lead { margin-block: 1.6rem 2.4rem; max-width: 30em; border-color: rgb(from var(--text) r g b / .35); }
+.team .lead details { border: 0; }
+.team ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-top: 1rem; font-size: 1.4rem; line-height: 1.2; }
+.team li { display: flex; align-items: center; gap: .6rem; }
+.team li svg { width: 2.2rem; height: 2.2rem; color: var(--accent); }
 
 .vouchers { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--gap); padding-block: var(--space); }
 .vouchers picture { margin-block: 2.2rem 1.4rem; }
 .vouchers img { width: 100%; border-radius: var(--r); }
 .actions { display: flex; flex-wrap: wrap; gap: .8rem; }
-dl > div { padding-block: 1.1rem; border-top: 1px solid var(--line); }
-dt { font-size: 1.6rem; font-weight: 580; }
-dd { color: var(--muted); }
+.vouchers .list { align-self: start; }
+.vouchers summary { font-size: 1.6rem; font-weight: 580; line-height: 1.15; }
+.vouchers .answer { color: var(--muted); }
 
 .faq .container { display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--gap); padding-block: var(--space); }
 .faq h3 { font-size: 1.6rem; line-height: 1.15; }
@@ -194,9 +207,7 @@ address { margin-top: 1rem; font-style: normal; }
     .finder h2 { max-width: none; }
     .figure { grid-area: auto; width: 100%; max-width: 38rem; margin: 1rem auto 0; }
     .answers { min-height: 11rem; margin-top: 1rem; }
-    .therapies summary { grid-template-columns: 1fr auto; }
-    .therapies summary span { grid-row: 2; }
-    .therapies .answer { display: block; scroll-margin-top: 14rem; }
+    .therapies .answer { padding-left: 0; scroll-margin-top: 14rem; }
     .team .container { grid-template-columns: 1fr; gap: 0; }
     .team .container > div { order: -1; padding-bottom: 2rem; }
 }

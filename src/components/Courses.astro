@@ -1,17 +1,17 @@
 ---
 import { courses } from '../content/courses.ts';
+import Item from './Item.astro';
 import Photo from './Photo.astro';
 ---
 <section class="courses" id="kurse">
     <Photo file="wald" widths={[960, 1920]} height={680} alt="Kursgruppe im Wald, alle strecken die Arme nach oben" />
     <div class="container">
         <h2>Kurse, auch draußen</h2>
-        {courses.map(({ name, text, features }) => (
-            <div>
-                <h3>{name}</h3>
+        {courses.map(({ name, icon, text, features }) => (
+            <Item icon={icon} name={name} tag="h3">
                 <p>{text}</p>
                 <p class="words">{features.join(' · ')}</p>
-            </div>
+            </Item>
         ))}
     </div>
 </section>

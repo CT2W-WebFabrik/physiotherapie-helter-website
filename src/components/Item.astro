@@ -1,0 +1,9 @@
+---
+import Symbol, { type SymbolName } from './Symbol.astro';
+interface Props { icon: SymbolName; name: string; tag?: 'h3' | 'span' }
+const { icon, name, tag: Name = 'span' } = Astro.props;
+---
+<details class="item">
+    <summary><Symbol name={icon} /><Name>{name}</Name><Symbol name="down" /></summary>
+    <div class="answer"><slot /></div>
+</details>

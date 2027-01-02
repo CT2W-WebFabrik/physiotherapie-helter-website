@@ -1,14 +1,15 @@
 ---
+import Item from './Item.astro';
 import Photo from './Photo.astro';
 ---
 <section class="promise" id="about">
     <div class="container">
         <h2>Der Mensch steht vor der Diagnose.</h2>
-        <ul>
-            <li>Sie werden immer vom gleichen Therapeuten betreut.</li>
-            <li>Auf Wunsch kommen wir zu Ihnen nach Hause oder ins Pflegeheim.</li>
-            <li>Sie bekommen Ihr eigenes frisches Laken und brauchen kein Handtuch.</li>
-        </ul>
+        <div class="list">
+            <Item icon="person" name="Fester Therapeut"><p>Sie werden immer vom gleichen Therapeuten betreut.</p></Item>
+            <Item icon="home" name="Hausbesuche"><p>Auf Wunsch kommen wir zu Ihnen nach Hause oder ins Pflegeheim.</p></Item>
+            <Item icon="sheet" name="Frisches Laken"><p>Sie bekommen Ihr eigenes frisches Laken und brauchen kein Handtuch.</p></Item>
+        </div>
     </div>
     <Photo file="behandlungsraum" widths={[960, 1920]} height={680} alt="Behandlungsraum mit türkiser Liege, roten Lagerungsrollen und Spiegelwand" />
 </section>

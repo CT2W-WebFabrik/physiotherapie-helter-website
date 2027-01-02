@@ -1,15 +1,19 @@
 ---
 import { skills } from '../content/team.ts';
 import { practice } from '../content/practice.ts';
+import Item from './Item.astro';
+import Symbol from './Symbol.astro';
 ---
 <section class="team" id="team">
     <div class="container">
         <img src="images/neu/team.webp" alt="Das Team der Physiotherapie Helter in Mosbach" width="1010" height="1395" loading="lazy" decoding="async">
         <div>
             <h2>Mehr als 30 Jahre Erfahrung</h2>
-            <p class="lead">{practice.owner}, Physiotherapeutin, und ihr Team behandeln Sie persönlich und bilden sich stetig fort.</p>
+            <div class="list lead">
+                <Item icon="team" name={`${practice.owner} und Team`}><p>{practice.owner}, Physiotherapeutin, und ihr Team behandeln Sie persönlich und bilden sich stetig fort.</p></Item>
+            </div>
             <h3>Das können wir</h3>
-            <ul>{skills.map(skill => <li>{skill}</li>)}</ul>
+            <ul>{skills.map(({ name, icon }) => <li><Symbol name={icon} />{name}</li>)}</ul>
         </div>
     </div>
 </section>

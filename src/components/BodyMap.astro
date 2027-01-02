@@ -16,7 +16,7 @@ const places = [
             <img src="images/bewegung.svg" width="760" height="640" alt="" loading="lazy">
             {places.map(({ id, label }) => (
                 <label class={id}>
-                    <input type="radio" name="stelle" value={id} checked={id === 'ruecken'} aria-describedby={`antwort-${id}`}>
+                    <input type="radio" name="stelle" value={id} aria-describedby={`antwort-${id}`}>
                     <span>{label}</span>
                 </label>
             ))}

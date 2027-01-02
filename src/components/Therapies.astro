@@ -17,12 +17,13 @@ const details: Record<string, typeof PainTherapy> = {
 };
 ---
 <div class="container list">
-        {therapies.map(({ id, name, summary }) => {
+        {therapies.map(({ id, name, icon, summary }) => {
             const Detail = details[id];
             return (
                 <details name="therapie">
-                    <summary><h3>{name}</h3><span>{summary}</span><Symbol name="down" /></summary>
+                    <summary><Symbol name={icon} /><h3>{name}</h3><Symbol name="down" /></summary>
                     <div class="answer" id={`svc-${id}`}>
+                        <p class="intro">{summary}</p>
                         <Detail />
                     </div>
                 </details>
